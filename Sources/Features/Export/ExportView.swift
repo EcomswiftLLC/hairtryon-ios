@@ -197,7 +197,7 @@ struct ExportView: View {
                         .padding(.bottom, LS.Space.l)
                         .readableWidth(620)
                     }
-                    .scrollBounceBehavior(.basedOnSize)
+                    .scrollBounceBasedOnSizeCompat()
                 }
             }
             .frame(width: geo.size.width, height: geo.size.height)

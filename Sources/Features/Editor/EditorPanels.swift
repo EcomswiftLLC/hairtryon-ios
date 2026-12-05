@@ -74,7 +74,7 @@ struct EditorStylePanel: View {
                 }
                 .padding(.vertical, 2)
             }
-            .scrollClipDisabled()
+            .scrollClipDisabledCompat()
             EdNote(text: EditorStylePanel.explanation(for: model.look.style))
             if model.look.style.usesSecondary {
                 secondaryColors
@@ -118,7 +118,7 @@ struct EditorStylePanel: View {
                     }
                 }
             }
-            .scrollClipDisabled()
+            .scrollClipDisabledCompat()
             ColorPicker(selection: secondaryBinding, supportsOpacity: false) {
                 Text("Custom second color").font(LS.Font.body).foregroundStyle(LS.Palette.paper)
             }
