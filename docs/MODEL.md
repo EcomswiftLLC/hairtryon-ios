@@ -10,7 +10,7 @@ Reproduce: `.github/workflows/convert-model.yml` (workflow_dispatch) running `to
 
 | | |
 |---|---|
-| Format | ML Program (`.mlpackage`), specification version 8, minimum deployment target iOS 17, float16 weights and compute, `computeUnits = .all` is fine |
+| Format | ML Program (`.mlpackage`), specification version 7, minimum deployment target iOS 16, float16 weights and compute, `computeUnits = .all` is fine |
 | Input name | `image` |
 | Input type | image (`MLFeatureType.image`), **512 x 512**, colour order **RGB** (Core ML converts BGRA / ARGB pixel buffers for you), 8-bit pixel values 0...255 |
 | Input scaling | none to apply: the model divides by 255 itself (original model: mean 0, std 255). Do not normalise, do not subtract a mean |

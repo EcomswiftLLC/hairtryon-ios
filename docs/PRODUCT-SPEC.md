@@ -9,7 +9,7 @@ Bundle id com.ecomswift.lustra. Home-screen name "Lustra". Site slug https://eco
 - Honest scope: v1 = hair COLOUR try-on plus credible finishing tools. No hairstyle swapping (needs generative model or licensed hair assets). Never claim "hairstyle", "haircut", "bangs" or "wig" features. Do not use the word "AI" for features unless true (the on-device segmentation model is a neural network: say "on-device hair detection").
 
 ## Product
-Free iPhone + iPad app (iOS 17+, universal). Everything on device: photos never leave the phone (state it in the listing, privacy policy and Settings).
+Free iPhone + iPad app (iOS 16+, universal). Everything on device: photos never leave the phone (state it in the listing, privacy policy and Settings).
 - Pick a photo (Photos picker, camera, bundled samples). Hair is found by an on-device Core ML segmentation model (MediaPipe hair segmenter, Apache-2.0, converted on CI) plus Vision face detection, with a soft feathered matte refined by a guided filter.
 - Recolour keeps natural lighting, strands and highlights (Lab: new a/b, remapped L with a detail layer, lift step for dark to light).
 - Colours: natural shades, fashion colours, custom colour. Styles: solid, ombre, balayage, highlights, two-tone (split), root shadow. Sliders: intensity, shine, brightness. Gray cover. Gradient tool. Manual refine brush (add/remove hair area). Before/after slider. Undo/redo. Detection hints (blurry, hat/covered hair, multiple faces, no face, small face, low light). Multi-face choice. Palette grid compare (one export = one ad). Favourite looks (saved on device).
