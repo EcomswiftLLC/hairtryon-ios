@@ -5,7 +5,7 @@ Why a custom converter: the TFLite graph contains three MediaPipe *custom* ops
 (MaxPoolingWithArgmax2D, MaxUnpooling2D, Convolution2DTransposeBias) that tf2onnx / onnx2torch /
 coremltools' TFLite path cannot read. The flatbuffer is therefore parsed directly and re-expressed as a
 small PyTorch module (every op is plain conv / depthwise conv / PReLU / add / concat / pool / unpool /
-transposed conv), which is then traced and converted with coremltools (ML Program, iOS 17 target).
+transposed conv), which is then traced and converted with coremltools (ML Program, iOS 16 target).
 
 Changes versus the original network (all mathematically exact, see docs/licences/hair-segmenter.md):
   * the 4th input channel (MediaPipe's temporal prior channel, always 0 for single images) is dropped:
@@ -321,7 +321,7 @@ def convert_coreml(net, out_path, precision="fp16"):
         inputs=[ct.ImageType(name="image", shape=(1, 3, SIZE, SIZE), color_layout=ct.colorlayout.RGB)],
         outputs=[ct.TensorType(name="hair_probability", dtype=np.float32)],
         convert_to="mlprogram",
-        minimum_deployment_target=ct.target.iOS17,
+        minimum_deployment_target=ct.target.iOS16,
         compute_precision=prec,
         compute_units=ct.ComputeUnit.ALL,
     )
