@@ -37,7 +37,7 @@ jobs:
             curl -sSL --fail -o build/photos/p$id.jpg "https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg?auto=compress&cs=tinysrgb&w=1000"
           done
           ls -l build/photos
-      - name: Convert (fp16 ML Program, iOS 17)
+      - name: Convert (fp16 ML Program, iOS 16)
         run: |
           python tools/convert_hair_model.py --work build/model --out build/out/HairSegmenter.mlpackage \
             --verify-dir build/photos --report build/out/convert-report.json
