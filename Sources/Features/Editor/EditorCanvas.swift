@@ -60,7 +60,7 @@ struct EditorCanvas: View {
             .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
             .background(LS.Palette.lens)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .onChange(of: model.splitMode) {
+            .onChangeCompat(of: model.splitMode) {
                 if model.splitMode { resetZoom() }
             }
         }

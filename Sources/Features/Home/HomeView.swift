@@ -58,7 +58,7 @@ struct HomeView: View {
         }
         .apScreen()
         .photosPicker(isPresented: $pickerShown, selection: $pickerItem, matching: .images, photoLibrary: .shared())
-        .onChange(of: pickerItem) { _, item in
+        .onChangeCompat(of: pickerItem) { _, item in
             guard let item else { return }
             Task { await load(item) }
         }

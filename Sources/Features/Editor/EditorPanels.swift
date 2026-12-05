@@ -266,9 +266,9 @@ struct EditorComparePanel: View {
             }
         }
         .onAppear { model.loadThumbnails(for: model.compareTiles) }
-        .onChange(of: model.thumbRevision) { model.loadThumbnails(for: model.compareTiles) }
-        .onChange(of: model.look) { model.loadThumbnails(for: model.compareTiles) }
-        .onChange(of: store.saved) { model.loadThumbnails(for: model.compareTiles) }
+        .onChangeCompat(of: model.thumbRevision) { model.loadThumbnails(for: model.compareTiles) }
+        .onChangeCompat(of: model.look) { model.loadThumbnails(for: model.compareTiles) }
+        .onChangeCompat(of: store.saved) { model.loadThumbnails(for: model.compareTiles) }
     }
 }
 
@@ -301,8 +301,8 @@ struct EditorLooksPanel: View {
             }
         }
         .onAppear { model.loadThumbnails(for: model.savedTiles) }
-        .onChange(of: store.saved) { model.loadThumbnails(for: model.savedTiles) }
-        .onChange(of: model.thumbRevision) { model.loadThumbnails(for: model.savedTiles) }
+        .onChangeCompat(of: store.saved) { model.loadThumbnails(for: model.savedTiles) }
+        .onChangeCompat(of: model.thumbRevision) { model.loadThumbnails(for: model.savedTiles) }
         .alert("Rename look", isPresented: $showRename) {
             TextField("Name", text: $renameText)
             Button("Save") {
