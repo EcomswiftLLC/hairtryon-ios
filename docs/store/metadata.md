@@ -21,7 +21,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Marketing URL | https://ecomswiftllc.github.io/lustra/ | |
 | Privacy Policy URL | https://ecomswiftllc.github.io/lustra/privacy/ | |
 | Terms of Use | https://ecomswiftllc.github.io/lustra/terms/ (add as a link in the description area or EULA field if wanted; Apple's standard EULA applies by default) | |
-| Platforms | iPhone and iPad (universal), iOS 17.0 or later | |
+| Platforms | iPhone and iPad (universal), iOS 16.0 or later | |
 
 Fallback names if Apple says "Hair Color Changer: Lustra" is taken: "Hair Color Changer & Try-On" (27); "Hair Dye Color Changer" (22); "Hair Color Try On: Lustra" (25). Keep the keywords-first, brand-last pattern.
 
