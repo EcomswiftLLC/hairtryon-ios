@@ -125,6 +125,5 @@ enum AppLinks {
     static let privacyURL = URL(string: "https://ecomswiftllc.github.io/lustra/privacy/")!
     static let termsURL = URL(string: "https://ecomswiftllc.github.io/lustra/terms/")!
     static let supportURL = URL(string: "https://ecomswiftllc.github.io/lustra/support/")!
-    static let licensesURL = URL(string: "https://ecomswiftllc.github.io/lustra/licenses/")!
     static let mailURL = URL(string: "mailto:support@ecomswiftllc.com")!
 }

@@ -14,7 +14,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | What's New (1.0) | see below | 203 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Lifestyle | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before each export) | |
+| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before an export when one is available) | |
 | Bundle id | com.ecomswift.lustra | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | https://ecomswiftllc.github.io/lustra/support/ | |
@@ -33,7 +33,7 @@ such as "hair colour" or "hair balayage" are formed by Apple from the name plus 
 ## Promotional text (149 of 170)
 
 ```
-Preview ombre, balayage, highlights and bold colours on your own photo. Free and private: your photos stay on your iPhone or iPad. No account needed.
+Preview ombre, balayage, highlights and bold colours on your own photo. Private by design: your photos stay on your iPhone or iPad. No account needed.
 ```
 
 ## Description (2834 of 4000)
@@ -65,7 +65,7 @@ FINISH IT PROPERLY
 - Undo and redo for every edit
 
 COMPARE AND SAVE
-- Palette grid: see several colours on the same photo at once, then export the whole grid as one picture
+- Palette grid: see 16 shades on the same photo at once, then export your photo and 11 colours as one picture
 - Saved looks: keep the colours you love on your device and open them again on another photo
 - Save to Photos or Files, or share your result
 
@@ -76,7 +76,7 @@ PRIVATE BY DESIGN
 Hair detection runs on your device. Your photos are never uploaded, and there is no account to create. Lustra shows an on-screen preview of how a colour could look. It does not change your real hair, and real dye results vary with your starting colour and lighting.
 
 FREE, WITH ADS
-Lustra is free. Ads from Google AdMob pay for it: a banner on the Home screen and, before you save or share, one short video that you choose to watch. A comparison grid counts as one export. If no ad is available, your export goes ahead without one. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Lustra is free. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. A comparison grid counts as one export. If no ad is available, your export goes ahead without one. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 WHAT LUSTRA IS NOT
 Lustra is for hair colour. It does not offer haircut, hair styling or wig try-on.
@@ -88,8 +88,8 @@ Facts behind the wording (re-verify against docs/PRODUCT-SPEC.md and the shipped
 hair colour try-on with natural shades, fashion colours and a custom colour; styles solid, ombre, balayage, highlights, two-tone and root
 shadow; intensity, shine and brightness sliders; gray cover; gradient tool; refine brush; smooth/frizz soften and strand definition on the hair
 only; before and after slider; undo and redo; detection hints (blurry, hat or covered hair, several faces, no face, small face, low light);
-multi-face choice; palette compare grid (one export); saved looks on the device; hair detection on the device. Rewarded ad per export (a grid
-counts as one). Free, no IAP, no account.
+multi-face choice; palette compare grid (one export); saved looks on the device; hair detection on the device. A rewarded ad is offered per
+export when one is available (a grid counts as one). Free, no IAP, no account.
 
 ## What's New, version 1.0 (203 of 4000)
 
@@ -97,25 +97,9 @@ counts as one). Free, no IAP, no account.
 Welcome to Lustra. Try natural and fashion hair colours on a photo, add ombre, balayage, highlights or a two-tone look, compare colours side by side, and save your favourite looks. Free, with no account.
 ```
 
-## App Review notes (2056 of 4000)
+## App Review notes
 
-```
-Lustra lets you try new hair colours on a photo. There is no account, no login and no demo credentials. Everything works on first launch.
-
-How to test:
-1. Finish the short welcome screens. On Home, tap one of the sample photos (built into the app), or choose a photo from your library.
-2. Wait a moment while the hair is detected on the device. Then open the colour tools, pick a colour, and try a style such as Ombre, Balayage or Highlights. Move the intensity, shine and brightness sliders. Drag the before and after slider.
-3. Open the compare grid to see several colours at once, or use the refine brush to add or remove hair area.
-4. Tap Save or Share. Before the export, the app offers one opt-in rewarded video ("Watch a short ad to export").
-
-Ads: the app is free and supported by Google AdMob. A banner appears on Home only. Each export (Save to Photos, Save to Files or Share) offers one rewarded video that the user chooses to watch; a comparison grid counts as one export. If no ad is available (offline, no fill, consent pending), the export simply goes ahead without one. There are no in-app purchases, no subscriptions and no watermark. A Google UMP consent form may appear first in regions where it is required, followed by the App Tracking Transparency prompt; the app works the same whichever choice is made.
-
-Permissions: Photos (read access through the system photo picker, add-only access to save results), Camera (only if the user taps to take a photo), Tracking (App Tracking Transparency, for ads). The app does not use the microphone or location.
-
-Privacy: photos are processed on the device and are never uploaded. Hair detection uses an on-device model (MediaPipe hair segmenter, Apache-2.0) and Apple's Vision framework. The only network traffic is the Google Mobile Ads SDK. Privacy policy: https://ecomswiftllc.github.io/lustra/privacy/
-
-Sample photos built into the app show hair from behind and are from Pexels (Pexels License); credits are in the project documentation and on https://ecomswiftllc.github.io/lustra/licenses/
-```
+The only copy is [listing/review-notes.txt](listing/review-notes.txt) (under 4000 bytes). Paste that file.
 
 Contact for review (App Store Connect form): the owner's name, phone and the support address. Sign-in required: No (do not tick it, no demo account).
 

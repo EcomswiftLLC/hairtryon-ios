@@ -25,11 +25,13 @@ struct EditorView: View {
         self.onClose = onClose
     }
 
-    /// For debug screens and tests that build the model themselves.
+    #if DEBUG
+    /// For debug screens that build the model themselves.
     init(model: EditorModel, onClose: @escaping () -> Void) {
         _model = StateObject(wrappedValue: model)
         self.onClose = onClose
     }
+    #endif
 
     var body: some View {
         GeometryReader { geo in

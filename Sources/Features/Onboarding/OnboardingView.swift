@@ -93,7 +93,15 @@ struct OnboardingView: View {
             .buttonStyle(.apPrimaryWide)
             .accessibilityIdentifier("onboarding.start")
             .padding(.top, LS.Space.l)
-            .padding(.bottom, LS.Space.l)
+            Text("Lustra is free, with ads. " + AdDisclosure.export)
+                .font(LS.Font.caption)
+                .foregroundStyle(LS.Palette.mist)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, LS.Space.s)
+                .padding(.bottom, LS.Space.l)
+                .accessibilityIdentifier("onboarding.adNote")
         }
     }
 

@@ -272,7 +272,7 @@ struct ExportView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text(payload.kind == .single
                      ? "Drag across the photo to compare with your original."
-                     : "Every color on your photo, side by side.")
+                     : "Your photo and \(ComparisonComposer.names.count) colors, side by side.")
                     .font(LS.Font.callout)
                     .foregroundStyle(LS.Palette.mist)
                     .fixedSize(horizontal: false, vertical: true)
@@ -301,6 +301,13 @@ struct ExportView: View {
                     .disabled(!ready)
                     .accessibilityIdentifier("export.share")
                 }
+
+                Text(AdDisclosure.export)
+                    .font(LS.Font.caption)
+                    .foregroundStyle(LS.Palette.mist)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("export.adNote")
             }
 
             if let status = model.statusText {
@@ -323,7 +330,7 @@ struct ExportView: View {
                 }
             }
 
-            Text("Lustra is free because of ads: saving or sharing asks you to watch one short ad. Your photo never leaves this device.")
+            Text("Your photo never leaves this device.")
                 .font(LS.Font.caption)
                 .foregroundStyle(LS.Palette.mist)
                 .fixedSize(horizontal: false, vertical: true)

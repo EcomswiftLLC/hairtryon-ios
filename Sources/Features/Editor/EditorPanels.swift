@@ -225,7 +225,7 @@ struct EditorComparePanel: View {
     var body: some View {
         EditorPanelScroll {
             HStack(alignment: .center) {
-                Text("Every shade on this photo")
+                Text("\(model.paletteTiles.count) shades on this photo")
                     .font(LS.Font.title(20))
                     .foregroundStyle(LS.Palette.paper)
                     .fixedSize(horizontal: false, vertical: true)

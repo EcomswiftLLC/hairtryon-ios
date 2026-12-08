@@ -10,9 +10,6 @@ struct ActiveEditor: Identifiable {
 }
 
 struct HomeView: View {
-    /// Debug builds can ask for a Home screen already filled with samples and saved looks (store screenshots).
-    var debugFilled: Bool = false
-
     @ObservedObject private var looks: LooksStore
     @Environment(\.horizontalSizeClass) private var hSize
 
@@ -26,16 +23,16 @@ struct HomeView: View {
     @State private var pickerShown = false
     @State private var samples: [SamplePhoto] = []
 
-    init(debugFilled: Bool = false) {
-        self.debugFilled = debugFilled
-        #if DEBUG
-        if debugFilled {
-            _looks = ObservedObject(wrappedValue: HomeView.seededDebugStore())
-            return
-        }
-        #endif
+    init() {
         _looks = ObservedObject(wrappedValue: LooksStore.shared)
     }
+
+    #if DEBUG
+    /// A Home screen already filled with saved looks, for store screenshots.
+    init(debugFilled: Bool) {
+        _looks = ObservedObject(wrappedValue: debugFilled ? HomeView.seededDebugStore() : LooksStore.shared)
+    }
+    #endif
 
     var body: some View {
         ZStack {
@@ -47,7 +44,7 @@ struct HomeView: View {
                     if !looks.saved.isEmpty { savedLooks }
                     if !samples.isEmpty { samplesSection }
                     featureList
-                    CKInlineBanner()
+                    LSInlineBanner()
                 }
                 .padding(.horizontal, LS.Space.m)
                 .padding(.bottom, LS.Space.xl)

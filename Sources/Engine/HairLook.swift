@@ -62,7 +62,9 @@ struct HairLook: Codable, Equatable {
     /// 0...1, how soft the hair edge is (0 keeps the detected edge sharp).
     var edgeSoftness: Double = 0.4
 
+    #if DEBUG
     static let `default` = HairLook()
+    #endif
 
     /// A look is "untouched" when it would leave the photo as it is.
     var isNeutral: Bool { intensity <= 0.001 && smooth <= 0.001 && definition <= 0.001 }
@@ -92,7 +94,6 @@ struct SavedLook: Codable, Equatable, Identifiable {
     var id: UUID = UUID()
     var name: String
     var look: HairLook
-    var created: Date = Date()
 }
 
 /// One named colour in the palette.

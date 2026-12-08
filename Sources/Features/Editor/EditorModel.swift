@@ -42,7 +42,9 @@ struct EditorTile: Identifiable, Equatable {
     var title: String
     var look: HairLook
     var savedID: UUID?
+    #if DEBUG
     var isSaved: Bool { savedID != nil }
+    #endif
 }
 
 /// The result of one preview render.
@@ -94,9 +96,11 @@ final class EditorModel: ObservableObject {
     @Published var exportPayload: ExportPayload?
     @Published var errorMessage: String?
 
+    #if DEBUG
     /// Debug screens can replace the hints with fixed ones, and store captures hide them.
     var hintOverride: [PhotoHint]?
     var hideHints = false
+    #endif
 
     private let pipeline: EditorRenderPipeline
     private let thumbPipeline: EditorThumbPipeline
@@ -135,8 +139,12 @@ final class EditorModel: ObservableObject {
     var brushRadius: CGFloat { CGFloat(0.008 + brushSize * 0.07) }
 
     var visibleHints: [PhotoHint] {
-        if hintsDismissed || hideHints { return [] }
-        let source: [PhotoHint] = hintOverride ?? analysis.hints
+        if hintsDismissed { return [] }
+        var source: [PhotoHint] = analysis.hints
+        #if DEBUG
+        if hideHints { return [] }
+        if let hintOverride { source = hintOverride }
+        #endif
         let filtered: [PhotoHint] = source.filter { $0 != .noHairFound }
         let warnings: [PhotoHint] = filtered.filter { $0.isWarning }
         let others: [PhotoHint] = filtered.filter { !$0.isWarning }
@@ -382,7 +390,9 @@ final class EditorModel: ObservableObject {
 
     // MARK: Saved looks
 
+    #if DEBUG
     var isCurrentLookSaved: Bool { looksStore.contains(look) }
+    #endif
 
     /// Saves the current look, or removes it when it is already saved. Returns true when it is saved afterwards.
     @discardableResult

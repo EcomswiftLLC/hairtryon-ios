@@ -43,9 +43,11 @@ struct Plane: Equatable {
         return s
     }
 
+    #if DEBUG
     mutating func clamp01() {
         for i in 0..<data.count { data[i] = min(1, max(0, data[i])) }
     }
+    #endif
 }
 
 enum PlaneOps {

@@ -8,19 +8,12 @@ final class HairService: @unchecked Sendable {
     private let lock = NSLock()
     private var cached: HairMatteSource?
     private var cachedError: Error?
-    /// Tests and previews can replace the model.
-    private var override: HairMatteSource?
 
     private init() {}
-
-    func setMatteSourceForTesting(_ source: HairMatteSource?) {
-        lock.lock(); override = source; lock.unlock()
-    }
 
     /// The model runner, loaded on first use.
     func matteSource() throws -> HairMatteSource {
         lock.lock(); defer { lock.unlock() }
-        if let o = override { return o }
         if let c = cached { return c }
         if let e = cachedError { throw e }
         do {
@@ -57,15 +50,6 @@ final class HairService: @unchecked Sendable {
                 } catch {
                     continuation.resume(throwing: error)
                 }
-            }
-        }
-    }
-
-    /// Renders a look on a background thread and returns a UIImage.
-    func render(_ context: HairContext, look: HairLook) async -> UIImage? {
-        await withCheckedContinuation { continuation in
-            DispatchQueue.global(qos: .userInitiated).async {
-                continuation.resume(returning: context.render(look).uiImage())
             }
         }
     }

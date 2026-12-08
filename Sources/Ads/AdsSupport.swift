@@ -37,9 +37,11 @@ enum AdsConfiguration {
     /// "To get test ads on this device, set: ...". Leave this list empty for anything you commit or ship.
     ///
     /// To test the consent form for Europe, also set `debug.geography = .EEA` in `AdsManager.consentRequestParameters()`.
+    #if DEBUG
     private static let debugTestDeviceIdentifiers: [String] = [
         // "00000000000000000000000000000000",
     ]
+    #endif
 
     /// Always empty in Release builds.
     static var testDeviceIdentifiers: [String] {
@@ -49,6 +51,11 @@ enum AdsConfiguration {
         return []
         #endif
     }
+}
+
+/// The one sentence that tells people about the ad, shown whether or not an ad has loaded.
+enum AdDisclosure {
+    static let export = "Saving or sharing may ask you to watch a short ad first, when one is available."
 }
 
 /// Finds the view controller that ads, consent forms and share sheets should be presented from.

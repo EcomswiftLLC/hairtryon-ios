@@ -44,7 +44,7 @@ struct SettingsView: View {
                         LSRow(title: "Version", symbol: "info.circle", value: version, showsChevron: false)
                             .accessibilityElement(children: .combine)
                         LSHairline()
-                        Text("Hair is found by a model that runs on your device. Photos and saved looks stay on this device. Ads are shown on the Home screen, and one short ad before you save or share.")
+                        Text("Hair is found by a model that runs on your device. Photos and saved looks stay on this device. Ads can appear on the Home screen. " + AdDisclosure.export)
                             .font(LS.Font.caption)
                             .foregroundStyle(LS.Palette.mist)
                             .fixedSize(horizontal: false, vertical: true)

@@ -55,7 +55,6 @@ struct LSButtonStyle: ButtonStyle {
 extension ButtonStyle where Self == LSButtonStyle {
     static var apPrimary: LSButtonStyle { LSButtonStyle(kind: .primary) }
     static var apPrimaryWide: LSButtonStyle { LSButtonStyle(kind: .primary, fullWidth: true) }
-    static var apSecondary: LSButtonStyle { LSButtonStyle(kind: .secondary) }
     static var apSecondaryWide: LSButtonStyle { LSButtonStyle(kind: .secondary, fullWidth: true) }
     static var apQuiet: LSButtonStyle { LSButtonStyle(kind: .quiet) }
 }
@@ -103,17 +102,6 @@ struct LSChip: View {
     }
 }
 
-/// A group of chips that scrolls sideways.
-struct LSChipRow<Content: View>: View {
-    @ViewBuilder var content: () -> Content
-    var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: LS.Space.s) { content() }
-                .padding(.horizontal, LS.Space.m)
-        }
-    }
-}
-
 // MARK: - Dial slider (the signature control)
 
 /// A slider drawn as the focus ring of a lens: a ruled scale slides under a fixed accent index.
@@ -130,7 +118,6 @@ struct DialSlider: View {
     var onEditingChanged: (Bool) -> Void = { _ in }
 
     @State private var dragStart: Double?
-    @State private var didStartEditing = false
     @State private var lastTick: Int = -1
 
     private let rulerWidth: CGFloat = 700
@@ -274,45 +261,6 @@ struct HorizontalPanArea: UIViewRepresentable {
             let velocity = pan.velocity(in: pan.view)
             return abs(velocity.x) > abs(velocity.y)
         }
-    }
-}
-
-// MARK: - Aperture mark
-
-/// The Lustra mark: six blades around a small opening, drawn in code so it stays sharp at any size.
-struct ApertureMark: View {
-    var lineWidth: CGFloat = 2
-    var color: Color = LS.Palette.accent
-    var openness: CGFloat = 0.28
-
-    var body: some View {
-        GeometryReader { geo in
-            let side = min(geo.size.width, geo.size.height)
-            let radius = side / 2 - lineWidth
-            let centre = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
-            let inner = radius * openness
-            Canvas { context, _ in
-                var ring = Path()
-                ring.addEllipse(in: CGRect(x: centre.x - radius, y: centre.y - radius, width: radius * 2, height: radius * 2))
-                context.stroke(ring, with: .color(color), lineWidth: lineWidth)
-                let beta = acos(Double(openness))
-                let vertexRadius = inner / CGFloat(cos(Double.pi / 6))
-                for i in 0..<6 {
-                    let a = Double(i) / 6 * 2 * Double.pi
-                    let start = CGPoint(x: centre.x + CGFloat(cos(a + beta)) * radius, y: centre.y + CGFloat(sin(a + beta)) * radius)
-                    let end = CGPoint(
-                        x: centre.x + CGFloat(cos(a - Double.pi / 6)) * vertexRadius,
-                        y: centre.y + CGFloat(sin(a - Double.pi / 6)) * vertexRadius
-                    )
-                    var blade = Path()
-                    blade.move(to: start)
-                    blade.addLine(to: end)
-                    context.stroke(blade, with: .color(color.opacity(0.9)), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-                }
-            }
-        }
-        .aspectRatio(1, contentMode: .fit)
-        .accessibilityHidden(true)
     }
 }
 

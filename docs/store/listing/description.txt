@@ -22,7 +22,7 @@ FINISH IT PROPERLY
 - Undo and redo for every edit
 
 COMPARE AND SAVE
-- Palette grid: see several colours on the same photo at once, then export the whole grid as one picture
+- Palette grid: see 16 shades on the same photo at once, then export your photo and 11 colours as one picture
 - Saved looks: keep the colours you love on your device and open them again on another photo
 - Save to Photos or Files, or share your result
 
@@ -33,7 +33,7 @@ PRIVATE BY DESIGN
 Hair detection runs on your device. Your photos are never uploaded, and there is no account to create. Lustra shows an on-screen preview of how a colour could look. It does not change your real hair, and real dye results vary with your starting colour and lighting.
 
 FREE, WITH ADS
-Lustra is free. Ads from Google AdMob pay for it: a banner on the Home screen and, before you save or share, one short video that you choose to watch. A comparison grid counts as one export. If no ad is available, your export goes ahead without one. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Lustra is free. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. A comparison grid counts as one export. If no ad is available, your export goes ahead without one. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 WHAT LUSTRA IS NOT
 Lustra is for hair colour. It does not offer haircut, hair styling or wig try-on.
