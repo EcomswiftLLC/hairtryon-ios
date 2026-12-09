@@ -17,7 +17,7 @@ env:
   # Every screen the debug build can open directly with `-lsScreen <name>` (see Sources/App/DebugScreens.swift).
   SCREENS: "editor-colour editor-ombre editor-balayage editor-highlights editor-finish editor-refine compare-grid before-after looks hints home onboarding settings export"
 
-  # The store captures (`-lsScreen shot-<name>`, see Sources/App/StoreScreens.swift): real bundled photos and clips, real views.
+  # The store captures (`-lsScreen shot-<name>`, see Sources/App/StoreScreens.swift): real bundled photos, real views.
   # They are saved under exactly these names in the store-iphone and store-ipad artifacts.
   STORE_SHOTS: "home-filled editor-colour editor-ombre editor-balayage editor-highlights compare-grid refine before-after looks export"
 
@@ -51,6 +51,25 @@ jobs:
           mkdir -p build
           xcodebuild build -project Lustra.xcodeproj -scheme Lustra -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath build/release-dd ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > build/release.log 2>&1 || { grep -E "error:" build/release.log | sort -u | head -80; tail -n 20 build/release.log; exit 1; }
           grep -E "BUILD " build/release.log | tail -n 3
+          # The only ad is the Home banner. No rewarded ad code or rewarded unit id may come back into the build.
+          # Products/Release-iphonesimulator/Lustra.app/Lustra is three levels below Products.
+          BIN=$(find build/release-dd/Build/Products -maxdepth 3 -path "*Lustra.app/Lustra" -type f | head -1)
+          test -n "$BIN" || { echo "Release binary not found"; exit 1; }
+          strings -a "$BIN" > build/release-strings.txt
+          grep -q "BannerAdSlot" build/release-strings.txt || { echo "strings output looks empty, cannot check the Release binary"; exit 1; }
+          # (The Google SDK's own classes are not checked: the SDK ships all its ad formats, used or not.)
+          for NAME in RewardedGate RewardedPolicy LSRewardedAdUnitID; do
+            if grep -q "$NAME" build/release-strings.txt; then echo "$NAME found in the Release binary"; exit 1; fi
+          done
+          PLIST="$(dirname "$BIN")/Info.plist"
+          if /usr/libexec/PlistBuddy -c "Print :LSRewardedAdUnitID" "$PLIST" >/dev/null 2>&1; then echo "LSRewardedAdUnitID found in Info.plist"; exit 1; fi
+          # Every AdMob id in Info.plist must be the app id or the banner unit id.
+          APP_ID="$(/usr/libexec/PlistBuddy -c "Print :GADApplicationIdentifier" "$PLIST")"
+          BANNER_ID="$(/usr/libexec/PlistBuddy -c "Print :LSBannerAdUnitID" "$PLIST")"
+          for ID in $(plutil -convert xml1 -o - "$PLIST" | grep -oE "ca-app-pub-[0-9]+[/~][0-9]+" | sort -u); do
+            if [ "$ID" != "$APP_ID" ] && [ "$ID" != "$BANNER_ID" ]; then echo "Unexpected AdMob id $ID in Info.plist"; exit 1; fi
+          done
+          echo "No rewarded ad code or unit id in the Release build"
       - name: Compiler errors (if any)
         if: failure()
         run: grep -E "error:" build/test.log | sort -u | head -80 || true

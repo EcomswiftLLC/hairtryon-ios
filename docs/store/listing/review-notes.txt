@@ -9,7 +9,7 @@ HOW TO TEST
 - Refine: paint with one finger to add or remove hair, brush size, hardness, Show hair area, Undo last stroke, Reset refine.
 - Compare: 16 shades on your photo, your saved looks, and Export grid (your photo plus 11 colors).
 - Looks: Save this look; the "..." button renames or deletes. Saved looks also appear on Home.
-3. Save opens a before/after screen with Save to Photos, Files and Share.
+3. Save opens a before/after screen with Save to Photos, Files and Share. Each one runs as soon as it is tapped. Export grid opens the same screen.
 
 GESTURES
 Pinch to zoom; drag to move when zoomed (two fingers while Refine is open); double-tap the photo to zoom in or out (not while Refine is open). Press and hold "Hold to compare" to see the original. "Split view" shows a draggable divider. Drag a slider sideways; double-tap it to reset. There are no keyboard shortcuts or drag and drop.
@@ -24,12 +24,12 @@ Privacy policy, Terms, Support, Email us, Rate Lustra (opens the App Store revie
 
 ADS
 Ads (Google AdMob) start after the welcome screen. Where required, Google's consent form is shown first; then, if ads are allowed, the iOS tracking prompt. The app works the same whichever you choose.
-- A banner at the bottom of Home, shown only once an ad has loaded.
-- Save to Photos, Files and Share: if a rewarded ad is ready, the app asks "Watch a short ad to export". "Not now" does nothing. Watching to the end runs the export. Closing it early exports nothing; on the next tap the app offers another ad if one arrives within 6 seconds, otherwise it exports. One watched ad covers further exports for 2 minutes.
-- If no ad is available (offline, no fill, ads not allowed), the export runs at once with no ad and no prompt.
+- The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. The welcome screen, editor, export screen and Settings show no ad.
+- Saving, sharing and exporting are never gated: Save to Photos, Files, Share and Export grid run at once, every time, with no ad, wait or prompt before them.
+- The welcome screen and Settings say that the Home banner is the only ad.
 
 RATING PROMPT
-Apple's StoreKit prompt only, requested after a successful save or share once there have been 3, the app is 2 days installed or launched 3 times, no ad was shown in the last 60 seconds, once per version and at least 120 days apart. Apple decides whether it appears.
+Apple's StoreKit prompt only, requested after a successful save or share once there have been 3, the app is 2 days installed or launched 3 times, once per version and at least 120 days apart. Apple decides whether it appears.
 
 PERMISSIONS
 Add to Photos (when saving), Camera (when you tap Take a photo), Tracking (ads). The system photo picker needs no permission.

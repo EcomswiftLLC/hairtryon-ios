@@ -8,13 +8,13 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Name | Hair Color Changer: Lustra | 26 of 30 |
 | Subtitle | Try On Dye, Ombre & Highlights | 30 of 30 |
 | Home screen name | Lustra | short on purpose, long names truncate |
-| Promotional text | see below | 149 of 170 |
+| Promotional text | see below | 150 of 170 |
 | Keywords | colour,balayage,blonde,brunette,redhead,pink,grey,gray,selfie,photo,editor,salon,preview,shade,tint | 99 of 100 |
-| Description | see below | 2834 of 4000 |
-| What's New (1.0) | see below | 203 of 4000 |
+| Description | see below | 2753 of 4000 |
+| What's New (1.0) | see below | 199 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Lifestyle | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before an export when one is available) | |
+| Price | Free, ads (AdMob banner on the Home screen only; saving, sharing and exporting are never gated) | |
 | Bundle id | com.ecomswift.lustra | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | https://ecomswiftllc.github.io/lustra/support/ | |
@@ -27,18 +27,19 @@ Fallback names if Apple says "Hair Color Changer: Lustra" is taken: "Hair Color 
 
 Keyword field rules, checked by code: no word repeated from the name or subtitle (hair, color, changer, try, dye, ombre,
 highlights), no spaces after commas, no repeated stem, no other app's or hair brand's name, none of hairstyle / haircut / bangs / wig
-(the app is colour only). `colour` is the British spelling of a name word and a separate search term. Combinations
+(the app is colour only). No price words in the name, subtitle, keywords or promotional text, and no other mobile
+platform is named anywhere in the copy. `colour` is the British spelling of a name word and a separate search term. Combinations
 such as "hair colour" or "hair balayage" are formed by Apple from the name plus these single words.
 
-## Promotional text (149 of 170)
+## Promotional text (150 of 170)
 
 ```
 Preview ombre, balayage, highlights and bold colours on your own photo. Private by design: your photos stay on your iPhone or iPad. No account needed.
 ```
 
-## Description (2834 of 4000)
+## Description (2753 of 4000)
 
-Honest wording: no star or review claims, no competitor names, no "AI", no hairstyle or haircut claim, and the ad model stated plainly.
+Honest wording: no star or review claims, no competitor names, no "AI", no hairstyle or haircut claim, and the ad model stated plainly: one banner on the Home screen, nothing before a save or share.
 
 ```
 Try a new hair colour before you commit. Lustra finds the hair in your photo, then lets you test natural shades, bold fashion colours, ombre, balayage and highlights, right on your iPhone or iPad. Compare looks side by side, keep your favourites, and save the result. It is free, there is no account, and your photos are never uploaded.
@@ -76,7 +77,7 @@ PRIVATE BY DESIGN
 Hair detection runs on your device. Your photos are never uploaded, and there is no account to create. Lustra shows an on-screen preview of how a colour could look. It does not change your real hair, and real dye results vary with your starting colour and lighting.
 
 FREE, WITH ADS
-Lustra is free. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. A comparison grid counts as one export. If no ad is available, your export goes ahead without one. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Lustra is free. A banner ad from Google AdMob on the Home screen pays for it, and it is the only ad in the app. Saving, sharing and exporting never wait for an ad. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 WHAT LUSTRA IS NOT
 Lustra is for hair colour. It does not offer haircut, hair styling or wig try-on.
@@ -88,18 +89,18 @@ Facts behind the wording (re-verify against docs/PRODUCT-SPEC.md and the shipped
 hair colour try-on with natural shades, fashion colours and a custom colour; styles solid, ombre, balayage, highlights, two-tone and root
 shadow; intensity, shine and brightness sliders; gray cover; gradient tool; refine brush; smooth/frizz soften and strand definition on the hair
 only; before and after slider; undo and redo; detection hints (blurry, hat or covered hair, several faces, no face, small face, low light);
-multi-face choice; palette compare grid (one export); saved looks on the device; hair detection on the device. A rewarded ad is offered per
-export when one is available (a grid counts as one). Free, no IAP, no account.
+multi-face choice; palette compare grid (one export); saved looks on the device; hair detection on the device. The only ad is a banner on the Home
+screen; saving, sharing and exporting are never gated. Free, no IAP, no account.
 
-## What's New, version 1.0 (203 of 4000)
+## What's New, version 1.0 (199 of 4000)
 
 ```
-Welcome to Lustra. Try natural and fashion hair colours on a photo, add ombre, balayage, highlights or a two-tone look, compare colours side by side, and save your favourite looks. Free, with no account.
+Welcome to Lustra. Try natural and fashion hair colours on a photo, add ombre, balayage, highlights or a two-tone look, compare colours side by side, and save your favourite looks. No account needed.
 ```
 
 ## App Review notes
 
-The only copy is [listing/review-notes.txt](listing/review-notes.txt) (under 4000 bytes). Paste that file.
+The only copy is [listing/review-notes.txt](listing/review-notes.txt) (3053 of 4000 bytes). Paste that file.
 
 Contact for review (App Store Connect form): the owner's name, phone and the support address. Sign-in required: No (do not tick it, no demo account).
 
@@ -109,7 +110,7 @@ Expected result: 4+.
 
 - In-app controls: Parental Controls No. Age Assurance No.
 - Unrestricted Web Access: No. (The app does not embed a browser. Ads can open a website in Apple's system browser sheet, which is normal for ad SDKs.)
-- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, banner and rewarded video).
+- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, one banner on the Home screen).
 - Content descriptors, all None: Cartoon or Fantasy Violence, Realistic Violence, Prolonged Graphic or Sadistic Violence, Profanity or Crude Humor, Mature or Suggestive Themes, Horror or Fear Themes, Medical or Treatment Information, Alcohol Tobacco or Drug Use or References, Simulated Gambling, Sexual Content or Nudity, Contests, Gambling.
 - Health or Wellness Topics: No.
 - In AdMob set the maximum ad content rating to General (or Parental Guidance) and block sensitive categories, so the ads match the 4+ rating.

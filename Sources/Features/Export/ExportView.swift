@@ -28,7 +28,7 @@ enum ExportKind: Equatable {
     }
 }
 
-/// State and actions of the export screen. Every save, file save and share goes through one rewarded ad (or none when no ad can load).
+/// State and actions of the export screen. Save to Photos, Save to Files and Share run as soon as they are tapped.
 @MainActor
 final class ExportModel: ObservableObject {
     enum Phase: Equatable {
@@ -79,24 +79,19 @@ final class ExportModel: ObservableObject {
 
     // MARK: Actions
 
-    /// The tap on Save to Photos / Save to Files / Share. The ad (if any) comes first, then the action runs.
+    /// The tap on Save to Photos / Save to Files / Share. The action runs straight away.
     func start(_ kind: ExportKind) {
         guard let image = result, !exporting else { return }
         statusText = nil
         statusIsError = false
         showsSettingsButton = false
-        RewardedGate.shared.requestExport { [weak self] in
-            guard let self else { return }
-            Task { @MainActor in await self.perform(kind, image: image) }
-        }
+        exporting = true
+        Task { @MainActor [weak self] in await self?.perform(kind, image: image) }
     }
 
     private func perform(_ kind: ExportKind, image: UIImage) async {
         exporting = true
-        defer {
-            exporting = false
-            RewardedGate.shared.exportEnded()
-        }
+        defer { exporting = false }
         do {
             switch kind {
             case .photos:
@@ -137,27 +132,17 @@ final class ExportModel: ObservableObject {
 
     // MARK: Review prompt
 
-    /// Asks Apple's review prompt only when the policy allows it. If only a recent ad stands in the way, waits for the
-    /// quiet time to pass while the saved confirmation is still on screen.
+    /// Asks Apple's review prompt only when the policy allows it, while the saved confirmation is still on screen.
     func considerReviewPrompt() {
         reviewTask?.cancel()
         reviewTask = Task { @MainActor [weak self] in
             // Let the confirmation be seen first.
             try? await Task.sleep(nanoseconds: 1_200_000_000)
-            var attempts = 0
-            while let self, !Task.isCancelled, attempts < 3 {
-                attempts += 1
-                guard self.visible else { return }
-                let snapshot = self.tracker.snapshot(adOnScreen: RewardedGate.isAdOnScreen, shareSheetOnScreen: self.shareSheetOnScreen)
-                switch ReviewPolicy.evaluate(snapshot, exportSucceeded: true) {
-                case .request:
-                    self.tracker.recordRequested(version: snapshot.currentVersion)
-                    self.requestReview()
-                    return
-                case .blocked(let reason):
-                    guard reason.clearsWithTime, case .adShownRecently(let left) = reason else { return }
-                    try? await Task.sleep(nanoseconds: UInt64((left + 0.5) * 1_000_000_000))
-                }
+            guard let self, !Task.isCancelled, self.visible else { return }
+            let snapshot = self.tracker.snapshot(shareSheetOnScreen: self.shareSheetOnScreen)
+            if ReviewPolicy.evaluate(snapshot, exportSucceeded: true) == .request {
+                self.tracker.recordRequested(version: snapshot.currentVersion)
+                self.requestReview()
             }
         }
     }
@@ -301,13 +286,6 @@ struct ExportView: View {
                     .disabled(!ready)
                     .accessibilityIdentifier("export.share")
                 }
-
-                Text(AdDisclosure.export)
-                    .font(LS.Font.caption)
-                    .foregroundStyle(LS.Palette.mist)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("export.adNote")
             }
 
             if let status = model.statusText {

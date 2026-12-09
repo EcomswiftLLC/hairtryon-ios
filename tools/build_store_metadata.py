@@ -19,6 +19,12 @@ COMPETITORS = ["youcam", "perfect corp", "perfect365", "faceapp", "facetune", "m
                "wella", "schwarzkopf", "revlon", "clairol", "snapchat", "instagram", "tiktok", "picsart", "vsco", "capcut"]
 # Product scope: colour only. These words must not appear in the keyword field, name, subtitle or promo text.
 SCOPE_WORDS = ["hairstyle", "hairstyles", "haircut", "haircuts", "bangs", "wig", "wigs"]
+# The only ad is the Home banner. Nothing in the copy may suggest another ad format or an ad step before an export.
+AD_WORDS = ["rewarded", "reward", "watch", "full-screen", "full screen", "interstitial", "video ad"]
+# Price words are not allowed in these fields (the description may say the app is free).
+PRICE_WORDS = ["free", "price", "sale", "discount", "cheap", "deal", "offer", "$"]
+PRICE_FIELDS = ["name", "subtitle", "keywords", "promo"]
+OTHER_PLATFORMS = ["android", "google play", "play store", "windows", "huawei"]
 STOP = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with"}
 
 BASE = "https://ecomswiftllc.github.io/lustra/"
@@ -76,6 +82,16 @@ def main():
     for m in re.finditer(r"[^\n]*\b(" + "|".join(SCOPE_WORDS) + r")\b[^\n]*", t["description"], flags=re.I):
         if "does not offer" not in m.group(0).lower():
             errs.append("description mentions an out-of-scope feature without saying it is not offered: " + m.group(0)[:60])
+    for w in AD_WORDS:
+        if re.search(rf"\b{re.escape(w)}", blob):
+            errs.append(f"ad wording other than the Home banner: {w}")
+    for k in PRICE_FIELDS:
+        for w in PRICE_WORDS:
+            if (w == "$" and "$" in t[k]) or (w != "$" and re.search(rf"\b{re.escape(w)}", t[k].lower())):
+                errs.append(f"{k}: price word '{w}'")
+    for w in OTHER_PLATFORMS:
+        if re.search(rf"\b{re.escape(w)}\b", blob):
+            errs.append(f"other platform named: {w}")
     if re.search(r"\bAI\b", " ".join(t.values())) or "artificial intelligence" in blob:
         errs.append("'AI' wording is not allowed (say on-device hair detection)")
     for bad in ["best ", "#1", "number one", "award", "5-star", "five star", "guaranteed", "salon-quality", "perfect result"]:
@@ -106,7 +122,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | What's New (1.0) | see below | {n('whats-new')} |
 | Primary category | Photo & Video | |
 | Secondary category | Lifestyle | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before each export) | |
+| Price | Free, ads (AdMob banner on the Home screen only; saving, sharing and exporting are never gated) | |
 | Bundle id | com.ecomswift.lustra | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | {BASE}support/ | |
@@ -119,7 +135,8 @@ Fallback names if Apple says "{t['name']}" is taken: {'; '.join(f'"{x}" ({len(x)
 
 Keyword field rules, checked by code: no word repeated from the name or subtitle (hair, color, changer, try, dye, ombre,
 highlights), no spaces after commas, no repeated stem, no other app's or hair brand's name, none of hairstyle / haircut / bangs / wig
-(the app is colour only). `colour` is the British spelling of a name word and a separate search term. Combinations
+(the app is colour only). No price words in the name, subtitle, keywords or promotional text, and no other mobile
+platform is named anywhere in the copy. `colour` is the British spelling of a name word and a separate search term. Combinations
 such as "hair colour" or "hair balayage" are formed by Apple from the name plus these single words.
 
 ## Promotional text ({n('promo')})
@@ -130,7 +147,7 @@ such as "hair colour" or "hair balayage" are formed by Apple from the name plus 
 
 ## Description ({n('description')})
 
-Honest wording: no star or review claims, no competitor names, no "AI", no hairstyle or haircut claim, and the ad model stated plainly.
+Honest wording: no star or review claims, no competitor names, no "AI", no hairstyle or haircut claim, and the ad model stated plainly: one banner on the Home screen, nothing before a save or share.
 
 ```
 {t['description']}
@@ -140,8 +157,8 @@ Facts behind the wording (re-verify against docs/PRODUCT-SPEC.md and the shipped
 hair colour try-on with natural shades, fashion colours and a custom colour; styles solid, ombre, balayage, highlights, two-tone and root
 shadow; intensity, shine and brightness sliders; gray cover; gradient tool; refine brush; smooth/frizz soften and strand definition on the hair
 only; before and after slider; undo and redo; detection hints (blurry, hat or covered hair, several faces, no face, small face, low light);
-multi-face choice; palette compare grid (one export); saved looks on the device; hair detection on the device. Rewarded ad per export (a grid
-counts as one). Free, no IAP, no account.
+multi-face choice; palette compare grid (one export); saved looks on the device; hair detection on the device. The only ad is a banner on the Home
+screen; saving, sharing and exporting are never gated. Free, no IAP, no account.
 
 ## What's New, version 1.0 ({n('whats-new')})
 
@@ -149,11 +166,9 @@ counts as one). Free, no IAP, no account.
 {t['whats-new']}
 ```
 
-## App Review notes ({n('review-notes')})
+## App Review notes
 
-```
-{t['review-notes']}
-```
+The only copy is [listing/review-notes.txt](listing/review-notes.txt) ({len(t['review-notes'].encode('utf-8'))} of 4000 bytes). Paste that file.
 
 Contact for review (App Store Connect form): the owner's name, phone and the support address. Sign-in required: No (do not tick it, no demo account).
 
@@ -163,7 +178,7 @@ Expected result: 4+.
 
 - In-app controls: Parental Controls No. Age Assurance No.
 - Unrestricted Web Access: No. (The app does not embed a browser. Ads can open a website in Apple's system browser sheet, which is normal for ad SDKs.)
-- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, banner and rewarded video).
+- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, one banner on the Home screen).
 - Content descriptors, all None: Cartoon or Fantasy Violence, Realistic Violence, Prolonged Graphic or Sadistic Violence, Profanity or Crude Humor, Mature or Suggestive Themes, Horror or Fear Themes, Medical or Treatment Information, Alcohol Tobacco or Drug Use or References, Simulated Gambling, Sexual Content or Nudity, Contests, Gambling.
 - Health or Wellness Topics: No.
 - In AdMob set the maximum ad content rating to General (or Parental Guidance) and block sensitive categories, so the ads match the 4+ rating.

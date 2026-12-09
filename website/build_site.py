@@ -143,7 +143,7 @@ EMAIL_TEXT = f'<span class="email">{html.escape(SUPPORT_EMAIL)}</span>'
 
 FAQ = [
     ("Is Lustra really free?",
-     "<p>Yes. There is no subscription, no in-app purchase, no paid version and no watermark. Ads from Google AdMob pay for the app: a banner on the Home screen, and one rewarded video that you choose to watch before you export.</p>"),
+     "<p>Yes. There is no subscription, no in-app purchase, no paid version and no watermark. A banner ad from Google AdMob on the Home screen pays for the app. It is the only ad, and saving, sharing and exporting never wait for an ad.</p>"),
     ("Are my photos uploaded anywhere?",
      "<p>No. Finding the hair, changing the colour and saving the picture all happen on your device. We never receive your photos, and nothing is sent to an online editing service.</p>"),
     ("Do I need an account?",
@@ -156,8 +156,8 @@ FAQ = [
      "<p>Lustra uses a hair detection model and Apple's face detection, both running on your device. If the result misses a strand or adds too much, the refine brush lets you add or remove hair area. Lustra also tells you when a photo may be a problem, for example when it is blurry, dark, very small or has more than one face.</p>"),
     ("Will the colour look like this in real life?",
      "<p>Lustra shows a preview. Real dye depends on your starting colour, your hair's condition and the light, so treat the preview as inspiration and talk to your hairdresser before you colour your hair.</p>"),
-    ("Why am I asked to watch an ad?",
-     "<p>Before you export a picture, the app offers one short video that you choose to watch. One watched ad covers one export, and a comparison grid counts as one export. If you choose Not now, nothing is exported and you can try again any time. If no ad is available, for example when you are offline, the export goes ahead anyway. Editing never needs an ad.</p>"),
+    ("Where do ads appear?",
+     "<p>Only as a banner on the Home screen. Editing, comparing, saving, sharing and exporting never show an ad and never wait for one.</p>"),
     ("What can I export?",
      "<p>The finished picture, a before and after view, or a comparison grid of several colours. You can save to Photos, save to Files, or share. There is no watermark.</p>"),
     ("Does it need photo library or camera access?",
@@ -402,20 +402,19 @@ def build_index():
     <div class="wrap">
       <h2 id="h-free">Free, and paid for by ads</h2>
       <div class="section-body">
-        <p>Lustra has no subscription and no in-app purchase. Ads from Google AdMob pay for it, and they appear in two places.</p>
+        <p>Lustra has no subscription and no in-app purchase. A banner ad from Google AdMob pays for it, and it appears in one place only.</p>
         <div class="split">
           <div>
-            <h3>Where you will see ads</h3>
+            <h3>Where you will see an ad</h3>
             <ul>
               <li>A banner on the Home screen. Never over the editing controls.</li>
-              <li>One short rewarded video before each export. You choose whether to watch it, and a comparison grid counts as one export.</li>
             </ul>
           </div>
           <div>
-            <h3>When no ad is available</h3>
+            <h3>Where you will not</h3>
             <ul>
-              <li>The export goes ahead for free.</li>
-              <li>This happens, for example, when you are offline.</li>
+              <li>The welcome screens, the editor and Settings.</li>
+              <li>Saving, sharing and exporting. They run as soon as you tap.</li>
             </ul>
           </div>
         </div>
@@ -448,8 +447,8 @@ def build_support():
          "<p>Use the refine brush. Choose Add to paint hair that was missed, or Remove to take colour off a spot that is not hair, such as a scarf or the background. You can undo any stroke. Photos that are sharp, evenly lit and show the hair clearly give the cleanest result. Hats, scarves, hoods, strong shadows and busy backgrounds make detection harder.</p>"),
         ("Lustra shows a hint about my photo",
          "<p>The app tells you when a photo is blurry, dark, very small, or has no clear face, and when a hat or scarf may cover the hair. You can still continue. If the photo has more than one person, choose the one you want to edit. For the best result, try a brighter photo with the hair in full view.</p>"),
-        ("Why am I asked to watch an ad?",
-         "<p>Lustra is free, and ads pay for it. Before you export, the app offers one short video that you choose to watch. One watched ad covers one export, and a comparison grid counts as one export. If you choose Not now, nothing is exported and you can try again any time. If no ad is available, for example when you are offline or your ad privacy choice does not allow ads, the export goes ahead without one. Editing never needs an ad.</p>"),
+        ("Where do ads appear?",
+         "<p>Lustra is free, and a banner ad pays for it. The banner appears only on the Home screen. Editing, comparing, saving, sharing and exporting never show an ad and never wait for one.</p>"),
         ("Where are my saved looks?",
          "<p>Saved looks are kept on your device only. You can open them again on another photo and delete them in the app. If you delete the app, they cannot be recovered by us. Pictures you exported to Photos or Files are not affected. A full backup of your device may still contain the app's data if you made one before deleting it.</p>"),
         ("Can Lustra change my hairstyle or haircut?",

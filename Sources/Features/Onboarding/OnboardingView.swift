@@ -93,7 +93,7 @@ struct OnboardingView: View {
             .buttonStyle(.apPrimaryWide)
             .accessibilityIdentifier("onboarding.start")
             .padding(.top, LS.Space.l)
-            Text("Lustra is free, with ads. " + AdDisclosure.export)
+            Text("Lustra is free. Its only ad is a banner on the Home screen.")
                 .font(LS.Font.caption)
                 .foregroundStyle(LS.Palette.mist)
                 .multilineTextAlignment(.center)

@@ -136,6 +136,27 @@ final class EditorUITests: XCTestCase {
         XCTAssertTrue(element(app, "save-export").waitForExistence(timeout: 20))
     }
 
+    /// Save to Photos runs straight away: the only thing between the tap and the saved photo is Apple's Photos permission.
+    func testSaveToPhotosFinishesWithNoAdStep() {
+        let app = openEditor("editor-colour")
+        element(app, "save-export").tap()
+        let save = element(app, "export.save")
+        XCTAssertTrue(save.waitForExistence(timeout: 30), "The export screen did not open")
+        let enabled = NSPredicate(format: "enabled == true")
+        expectation(for: enabled, evaluatedWith: save)
+        waitForExpectations(timeout: 60)
+        save.tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for label in ["Allow", "OK", "Allow Access"] {
+            let button = springboard.alerts.buttons[label]
+            if button.waitForExistence(timeout: label == "Allow" ? 10 : 2) { button.tap(); break }
+        }
+        let saved = NSPredicate(format: "identifier == 'export.status' AND label CONTAINS 'Saved to Photos'")
+        let status = app.descendants(matching: .any).matching(saved).firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: 60), "Save to Photos did not finish with its confirmation")
+        XCTAssertFalse(app.alerts.firstMatch.exists, "An alert appeared between the tap and the save")
+    }
+
     func testRefineTabShowsTheBrushControls() {
         let app = openEditor("editor-refine")
         for id in ["brush-add", "brush-remove", "dial-brush-size", "dial-brush-hardness", "toggle-hair-area", "reset-refine"] {

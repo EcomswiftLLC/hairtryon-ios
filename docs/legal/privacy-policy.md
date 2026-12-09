@@ -7,7 +7,7 @@
 **App:** Hair Color Changer: Lustra ("Lustra")
 **Company:** Ecom Swift LLC, 30 N Gould St #37906, Sheridan, WY 82801, United States
 **Contact:** support@ecomswiftllc.com
-**Last updated:** November 25, 2026
+**Last updated:** December 9, 2026
 
 This policy explains what Lustra does with information. The short version: your photos are processed on your device and are never uploaded, and the only outside party that receives any data is the advertising service that pays for the app.
 
@@ -39,7 +39,7 @@ When you save or share a result, Lustra gives the picture to your photo library,
 
 ## 4. Advertising (Google AdMob)
 
-Lustra is free and supported by ads shown through Google AdMob, a service of Google LLC. The app shows a banner ad on the Home screen and, before you save or share a finished picture, offers one rewarded video ad that you choose to watch. There are no other ads, and no ad covers the editing controls.
+Lustra is free and supported by ads shown through Google AdMob, a service of Google LLC. The app shows a banner ad on the Home screen. It is the only ad in the app: no other screen shows an ad, saving and sharing never wait for an ad, and no ad covers the editing controls.
 
 To show and measure ads, the Google Mobile Ads SDK in the app may collect and use, according to Google:
 
@@ -57,14 +57,10 @@ Some US state privacy laws treat advertising of this kind as "sharing" or "targe
 - **Consent form (EEA, UK and other regions where required).** Right after the welcome screens, a consent form from Google's User Messaging Platform may appear. You can accept, decline or manage your choices. You can reopen it later in Settings, in the Ad privacy choices row, where one is required.
 - **Tracking prompt.** After the consent step, iOS may ask whether Lustra may track you across apps and websites owned by other companies (App Tracking Transparency). If you tap "Ask App Not to Track", the advertising identifier is not shared, and ads you see will be less personalised. The app works the same either way. Lustra itself does not combine your data across other companies' apps and websites. The only tracking that can happen is through Google's advertising SDK, which may use the advertising identifier to show and measure ads, and only if you allow it in the prompt.
 - **iOS settings.** You can change the tracking choice at any time in Settings > Privacy & Security > Tracking, and reset your advertising identifier in the same area.
-- **Ads cannot be switched off inside the app**, because ads are how Lustra is paid for. If you decline a consent form that applies in your region, ads may not load for you. In that case no banner appears, and when you export the export goes ahead without an ad.
+- **Ads cannot be switched off inside the app**, because ads are how Lustra is paid for. If you decline a consent form that applies in your region, ads may not load for you. In that case no banner appears. Everything else in the app works the same.
 - **Report an ad.** If you see an ad that is offensive, misleading or inappropriate, write to support@ecomswiftllc.com. Tell us roughly when and where in the app you saw it and what it showed. A screenshot helps. We review reports and block ad categories or advertisers through Google AdMob where we can.
 
-## 6. Rewarded video and exports
-
-A rewarded video is shown only if you choose to watch it ("Watch a short ad to export"). One watched ad covers one export. A comparison grid or a side-by-side picture counts as one export. If you choose Not now, nothing is exported and you can try again at any time. If no ad is available (for example when you are offline, when no ad can be shown, or when your consent choice does not allow ads), the export goes ahead without one. We receive no information about which ads you watched.
-
-## 7. Deleting your data
+## 6. Deleting your data
 
 - Lustra has no account. Deleting the app from your device removes everything the app stores, including your saved looks.
 - Inside the app you can delete any saved look.
@@ -72,27 +68,27 @@ A rewarded video is shown only if you choose to watch it ("Watch a short ad to e
 - Your device's own backup (for example iCloud Backup or a computer backup) may contain a copy of the app's data according to your Apple settings. That copy is controlled by you and Apple, not by us.
 - We hold no personal data about you from your use of the app, so there is nothing on our side to delete. For advertising data held by Google, use Google's controls (https://myadcenter.google.com) or contact Google.
 
-## 8. Children
+## 7. Children
 
 Lustra is a general photo editing tool and is not directed to children under 13 (or under 16 where that is the local age of digital consent). We do not knowingly collect personal information from children. The app is not designed for the Kids category and does not use child-directed ad treatment. If you believe a child has sent us personal information, write to support@ecomswiftllc.com and we will delete it.
 
-## 9. Your rights
+## 8. Your rights
 
 Depending on where you live (for example the EEA, the UK, California and other US states), you may have rights to access, correct, delete, port or restrict the use of personal information, to object to certain processing, and to withdraw consent. Because we do not hold personal information from your use of the app, there is usually nothing for us to provide, but you can write to us at support@ecomswiftllc.com about any request and we will respond within the time the law requires. For data held by Google, exercise your rights with Google. You can also complain to your local data protection authority.
 
-## 10. Security
+## 9. Security
 
 Your photos and saved looks are protected by the security of your device and by iOS app storage protections. We recommend a device passcode. No method of storage is completely secure, and you are responsible for the files you export and share.
 
-## 11. International transfers
+## 10. International transfers
 
 Google and its partners may process advertising data in the United States and other countries. Where required, they rely on legal transfer mechanisms described in Google's policies.
 
-## 12. Changes to this policy
+## 11. Changes to this policy
 
 If we change how the app handles information, we will update this page and the "Last updated" date, and where a change is significant we will say so in the app's release notes.
 
-## 13. Contact
+## 12. Contact
 
 Ecom Swift LLC
 30 N Gould St #37906

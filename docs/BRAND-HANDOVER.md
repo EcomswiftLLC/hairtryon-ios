@@ -15,7 +15,6 @@ All six brand tasks are done and pushed to `main`. Nothing here touches Sources/
 |---|---|
 | iOS app "Lustra" | `ca-app-pub-8621573128492952~5003586562` |
 | Banner "Lustra Home Banner" | `ca-app-pub-8621573128492952/9761089220` |
-| Rewarded "Lustra Export Rewarded" (reward 1 Export) | `ca-app-pub-8621573128492952/1072527528` |
 
 Written to `Config/Release.xcconfig` and `docs/store/admob.md`. Debug keeps Google's test ids. The app shows "Requires review" in AdMob until it is linked to the App Store listing after launch (owner step).
 

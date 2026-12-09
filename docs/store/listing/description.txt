@@ -33,7 +33,7 @@ PRIVATE BY DESIGN
 Hair detection runs on your device. Your photos are never uploaded, and there is no account to create. Lustra shows an on-screen preview of how a colour could look. It does not change your real hair, and real dye results vary with your starting colour and lighting.
 
 FREE, WITH ADS
-Lustra is free. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. A comparison grid counts as one export. If no ad is available, your export goes ahead without one. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Lustra is free. A banner ad from Google AdMob on the Home screen pays for it, and it is the only ad in the app. Saving, sharing and exporting never wait for an ad. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 WHAT LUSTRA IS NOT
 Lustra is for hair colour. It does not offer haircut, hair styling or wig try-on.
