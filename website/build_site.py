@@ -151,7 +151,7 @@ FAQ = [
     ("Does Lustra change my haircut or hairstyle?",
      "<p>No. Lustra is for hair colour only: it changes the colour, the colour style and the finish of the hair that is already in your photo. It does not add a haircut, bangs, curls or a wig.</p>"),
     ("What colours and styles can I try?",
-     "<p>Natural shades, fashion colours and a custom colour of your own. For each, you can choose a solid colour, ombre, balayage, highlights, two-tone, or a root shadow. Sliders set the intensity, shine and brightness, and a gray cover option shows colour over gray hair.</p>"),
+     "<p>Natural shades, fashion colours and a custom colour of your own. For each, you can choose a solid colour, ombre, balayage, highlights or two-tone. Sliders set the intensity, shine, brightness and a darker root shadow, and a gray cover option shows colour over gray hair.</p>"),
     ("How does it find the hair?",
      "<p>Lustra uses a hair detection model and Apple's face detection, both running on your device. If the result misses a strand or adds too much, the refine brush lets you add or remove hair area. Lustra also tells you when a photo may be a problem, for example when it is blurry, dark, very small or has more than one face.</p>"),
     ("Will the colour look like this in real life?",
@@ -182,7 +182,7 @@ def jsonld_app():
         "url": BASE,
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "iOS 16.0 or later",
-        "description": "A free hair colour try-on for iPhone and iPad. Try natural and fashion colours, ombre, balayage, highlights, two-tone and root shadow on your own photo, compare colours in a grid and save your favourite looks. Hair is detected on the device. Supported by ads.",
+        "description": "A free hair colour try-on for iPhone and iPad. Try natural and fashion colours, ombre, balayage, highlights, two-tone and a darker root on your own photo, compare colours in a grid and save your favourite looks. Hair is detected on the device. Supported by ads.",
         "image": BASE + "assets/icon-512.png",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "publisher": {"@type": "Organization", "name": "Ecom Swift LLC", "url": "https://www.ecomswiftllc.com/",
@@ -191,7 +191,7 @@ def jsonld_app():
                                   "addressCountry": "US"}},
         "featureList": [
             "Natural shades, fashion colours and a custom colour",
-            "Solid, ombre, balayage, highlights, two-tone and root shadow",
+            "Solid, ombre, balayage, highlights and two-tone, with a root shadow slider",
             "Intensity, shine and brightness sliders and gray cover",
             "Refine brush to add or remove hair area",
             "Before and after slider",
@@ -278,7 +278,7 @@ def palette_html():
     <div class="wrap">
       <div class="palette-head">
         <h2 id="h-palette">One photo, as many colours as you like</h2>
-        <p>Lustra's compare grid shows several colours on the same photo at once, so you can choose before you export. One grid is one picture and one ad.</p>
+        <p>Lustra's compare grid shows several colours on the same photo at once, so you can choose before you export. One grid is one picture.</p>
       </div>
       <ul class="palette">
 {items}
@@ -352,7 +352,7 @@ def build_index():
         <dl class="defs">
           <div><dt>Natural shades, fashion colours, or your own</dt><dd>Start from a natural shade, go bold with a fashion colour, or pick any colour yourself. The colour keeps the light, shadow and shine of your photo, so it looks like hair and not like paint.</dd></div>
           <div><dt>Solid, ombre, balayage, highlights</dt><dd>Colour all of the hair, blend one colour into another from roots to ends, add a hand-painted balayage with lighter ends, or add lighter streaks through your colour.</dd></div>
-          <div><dt>Two-tone and root shadow</dt><dd>Split the hair into two colours, or add a darker root that grows into your colour.</dd></div>
+          <div><dt>Two-tone and root shadow</dt><dd>Split the hair into two colours, or use the root shadow slider for a darker root that grows into your colour.</dd></div>
           <div><dt>Intensity, shine and brightness</dt><dd>Go from a soft tint to a bold change, add or remove shine, and lift or deepen the colour.</dd></div>
           <div><dt>Gray cover</dt><dd>See how colour looks over gray roots and gray hair.</dd></div>
           <div><dt>Finishing touches</dt><dd>Soften frizz and bring out strand definition. These edits apply to the hair only, not to the rest of your photo.</dd></div>
@@ -371,7 +371,7 @@ def build_index():
           <li>Before and after slider on the same photo</li>
           <li>Compare grid: several colours at once, exported as one picture</li>
           <li>Refine brush: add hair the detection missed, or remove colour from the wrong spot</li>
-          <li>Hints when a photo may be blurry, dark, very small, or has a hat or scarf over the hair</li>
+          <li>Hints when a photo may be blurry, dark, very small, or has a hat or hood over the hair</li>
           <li>A choice of faces when more than one person is in the photo</li>
           <li>Undo and redo for every edit</li>
           <li>Saved looks: keep the colours you love on your device and open them again on another photo</li>
@@ -442,11 +442,11 @@ def build_support():
     desc = "Get help with Lustra: contact details, and answers about trying a hair colour, photos the app cannot read well, exporting, ads and your saved looks."
     items = [
         ("How do I try a hair colour?",
-         "<ol><li>Choose a photo, or one of the sample photos, on the Home screen. A photo of one person where the hair is clearly visible works best.</li><li>Wait a moment while Lustra finds the hair on your device.</li><li>Pick a colour, then pick a style: solid, ombre, balayage, highlights, two-tone or root shadow.</li><li>Use the intensity, shine and brightness sliders to adjust it.</li><li>Drag the before and after slider to check the change, then save or share.</li></ol>"),
+         "<ol><li>Choose a photo, or one of the sample photos, on the Home screen. A photo of one person where the hair is clearly visible works best.</li><li>Wait a moment while Lustra finds the hair on your device.</li><li>Pick a colour, then pick a style: solid, ombre, balayage, highlights or two-tone. A root shadow slider can darken the roots.</li><li>Use the intensity, shine and brightness sliders to adjust it.</li><li>Drag the before and after slider to check the change, then save or share.</li></ol>"),
         ("The colour went onto the wrong place, or missed some hair",
          "<p>Use the refine brush. Choose Add to paint hair that was missed, or Remove to take colour off a spot that is not hair, such as a scarf or the background. You can undo any stroke. Photos that are sharp, evenly lit and show the hair clearly give the cleanest result. Hats, scarves, hoods, strong shadows and busy backgrounds make detection harder.</p>"),
         ("Lustra shows a hint about my photo",
-         "<p>The app tells you when a photo is blurry, dark, very small, or has no clear face, and when a hat or scarf may cover the hair. You can still continue. If the photo has more than one person, choose the one you want to edit. For the best result, try a brighter photo with the hair in full view.</p>"),
+         "<p>The app tells you when a photo is blurry, dark, very small, or has no clear face, and when a hat or hood may cover the hair. You can still continue. If the photo has more than one person, choose the one you want to edit. For the best result, try a brighter photo with the hair in full view.</p>"),
         ("Where do ads appear?",
          "<p>Lustra is free, and a banner ad pays for it. The banner appears only on the Home screen. Editing, comparing, saving, sharing and exporting never show an ad and never wait for one.</p>"),
         ("Where are my saved looks?",

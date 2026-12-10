@@ -189,4 +189,117 @@ final class EngineRenderTests: XCTestCase {
             XCTAssertEqual(Int(back.b), rgb.2, accuracy: 2)
         }
     }
+
+    // MARK: Highlights
+
+    /// Strands drawn at an angle: the highlight streaks must run along them, not straight down the picture.
+    func testHighlightStreaksFollowTheStrandDirection() {
+        let w = 300, h = 400
+        let angle: Float = 0.5 // strands lean this far (radians) from vertical
+        var px = [UInt8](repeating: 255, count: w * h * 4)
+        for y in 0..<h {
+            for x in 0..<w {
+                let across = Float(x) * cosf(angle) - Float(y) * sinf(angle)
+                let v = 110 + 60 * sinf(across * 1.3) + 20 * sinf(across * 0.37)
+                let i = (y * w + x) * 4
+                px[i] = UInt8(v); px[i + 1] = UInt8(v * 0.8); px[i + 2] = UInt8(v * 0.6)
+            }
+        }
+        let field = StrandField(image: RGBAImage(width: w, height: h, pixels: px))
+        let along = (dx: sinf(angle), dy: cosf(angle))
+        let across = (dx: cosf(angle), dy: -sinf(angle))
+        var dAlong: Float = 0, dAcross: Float = 0, dDown: Float = 0
+        let step: Float = 6
+        for gy in stride(from: 60, to: 340, by: 7) {
+            for gx in stride(from: 60, to: 240, by: 7) {
+                func at(_ x: Float, _ y: Float) -> Float { field.sample(nx: x / Float(w), ny: y / Float(h)).streak }
+                let x = Float(gx), y = Float(gy)
+                let c = at(x, y)
+                dAlong += abs(at(x + along.dx * step, y + along.dy * step) - c)
+                dAcross += abs(at(x + across.dx * step, y + across.dy * step) - c)
+                dDown += abs(at(x, y + step) - c)
+            }
+        }
+        XCTAssertLessThan(dAlong * 2, dAcross, "streaks should change little along the strands")
+        XCTAssertLessThan(dAlong * 1.3, dDown, "streaks should follow the strands, not run straight down")
+    }
+
+    /// Thumbnails, the live preview and the saved picture share one strand field, so the highlights land in the same places.
+    func testHighlightsMatchAcrossDetailLevels() {
+        let (img, matte) = Synthetic.portrait()
+        let source = StrandFieldSource(image: img)
+        let small = img.resized(maxSide: 250)
+        let big = HairContext(planes: PhotoPlanes(image: img, strands: source), matte: matte)
+        let little = HairContext(planes: PhotoPlanes(image: small, strands: source),
+                                 matte: PlaneOps.resize(matte, width: small.width, height: small.height))
+        func blockDiff(_ look: HairLook) -> (Float, Int) {
+            let a = big.render(look), b = little.render(look)
+            // Compare 10x10 blocks of the big render with the matching 5x5 blocks of the small one, inside the hair.
+            var diff: Float = 0, n = 0
+            let block = 10
+            let sb = small.width * block / img.width
+            for by in stride(from: 0, to: img.height - block, by: block) {
+                for bx in stride(from: 0, to: img.width - block, by: block) {
+                    var inHair = true
+                    var la: Float = 0, lb: Float = 0
+                    for y in by..<(by + block) {
+                        for x in bx..<(bx + block) {
+                            if matte[x, y] < 0.95 { inHair = false }
+                            let i = (y * a.width + x) * 4
+                            la += ColorMath.lab(r: a.pixels[i], g: a.pixels[i + 1], b: a.pixels[i + 2]).L
+                        }
+                    }
+                    guard inHair else { continue }
+                    let x0 = bx * small.width / img.width, y0 = by * small.height / img.height
+                    for y in y0..<min(b.height, y0 + sb) {
+                        for x in x0..<min(b.width, x0 + sb) {
+                            let i = (y * b.width + x) * 4
+                            lb += ColorMath.lab(r: b.pixels[i], g: b.pixels[i + 1], b: b.pixels[i + 2]).L
+                        }
+                    }
+                    diff += abs(la / Float(block * block) - lb / Float(sb * sb))
+                    n += 1
+                }
+            }
+            return (diff / Float(max(1, n)), n)
+        }
+        var look = HairLook.default
+        look.primary = HairColor(hex: 0x42291B)
+        look.secondary = HairColor(hex: 0xE3CFA6)
+        look.intensity = 1
+        let solid = blockDiff(look)
+        look.style = .highlights
+        let highlights = blockDiff(look)
+        XCTAssertGreaterThan(highlights.1, 100)
+        // Resizing alone moves the blocks a little (solid colour); the highlights may add only a little on top.
+        XCTAssertLessThan(highlights.0, solid.0 + 2.5, "highlights moved between detail levels")
+    }
+
+    /// More highlight amount lightens more of the hair, and the streaks fade in below the roots.
+    func testHighlightAmountAndSoftStart() {
+        let (ctx, img, matte) = Synthetic.context()
+        var look = HairLook.default
+        look.style = .highlights
+        look.primary = HairColor(hex: 0x2E1C14)
+        look.secondary = HairColor(hex: 0xEDE4D3)
+        look.intensity = 1
+        func lightShare(_ amount: Double, rows: Range<Int>) -> Float {
+            look.streakAmount = amount
+            let out = ctx.render(look)
+            var light = 0, n = 0
+            for y in rows {
+                for x in 0..<img.width where matte[x, y] > 0.95 {
+                    let i = (y * img.width + x) * 4
+                    if ColorMath.lab(r: out.pixels[i], g: out.pixels[i + 1], b: out.pixels[i + 2]).L > 45 { light += 1 }
+                    n += 1
+                }
+            }
+            return Float(light) / Float(max(1, n))
+        }
+        let top = Int(ctx.stats.top * Float(img.height))
+        let mid = 200..<330
+        XCTAssertGreaterThan(lightShare(0.9, rows: mid), lightShare(0.2, rows: mid) + 0.05)
+        XCTAssertGreaterThan(lightShare(0.6, rows: mid), 0.05)
+        XCTAssertLessThan(lightShare(0.6, rows: top..<(top + 6)), lightShare(0.6, rows: mid))
+    }
 }

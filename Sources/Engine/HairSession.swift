@@ -29,6 +29,8 @@ final class HairSession: @unchecked Sendable {
     private let matteSource: HairMatteSource
 
     private var planesCache: [Int: PhotoPlanes] = [:]
+    /// One strand field for every detail level, built from the full photo, so the live preview and the saved picture match.
+    private let strands: StrandFieldSource
     private var matteCache: [Int: Plane] = [:]
     private let lock = NSLock()
 
@@ -38,6 +40,7 @@ final class HairSession: @unchecked Sendable {
         self.analysis = analysis
         self.baseMatte = baseMatte
         self.matteSource = matteSource
+        self.strands = StrandFieldSource(image: source)
     }
 
     // MARK: Opening a photo
@@ -100,7 +103,7 @@ final class HairSession: @unchecked Sendable {
         let key = level.maxSide
         if let p = planesCache[key] { return p }
         let img = max(source.width, source.height) > key ? source.resized(maxSide: key) : source
-        let p = PhotoPlanes(image: img)
+        let p = PhotoPlanes(image: img, strands: strands)
         planesCache[key] = p
         return p
     }

@@ -10,7 +10,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Home screen name | Lustra | short on purpose, long names truncate |
 | Promotional text | see below | 150 of 170 |
 | Keywords | colour,balayage,blonde,brunette,redhead,pink,grey,gray,selfie,photo,editor,salon,preview,shade,tint | 99 of 100 |
-| Description | see below | 2753 of 4000 |
+| Description | see below | 2712 of 4000 |
 | What's New (1.0) | see below | 199 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Lifestyle | |
@@ -37,7 +37,7 @@ such as "hair colour" or "hair balayage" are formed by Apple from the name plus 
 Preview ombre, balayage, highlights and bold colours on your own photo. Private by design: your photos stay on your iPhone or iPad. No account needed.
 ```
 
-## Description (2753 of 4000)
+## Description (2712 of 4000)
 
 Honest wording: no star or review claims, no competitor names, no "AI", no hairstyle or haircut claim, and the ad model stated plainly: one banner on the Home screen, nothing before a save or share.
 
@@ -57,7 +57,7 @@ COLOUR STYLES
 - Balayage: a soft, hand-painted look with lighter ends
 - Highlights: add lighter streaks through your colour
 - Two-tone: split the hair into two colours
-- Root shadow: a darker root that grows into your colour
+- Root shadow slider: darken the roots so they grow into your colour
 
 FINISH IT PROPERLY
 - Refine brush: add hair the detection missed, or erase colour that landed on the wrong spot
@@ -71,13 +71,13 @@ COMPARE AND SAVE
 - Save to Photos or Files, or share your result
 
 HELPFUL HINTS
-Lustra tells you when a photo is blurry, dark, very small, or has no clear face, and when a hat or scarf may be covering the hair. If a photo has more than one person, choose the one you want to edit. A clear photo where the hair is visible gives the most natural result.
+Lustra tells you when a photo is blurry, dark, very small, or has no clear face, and when a hat or hood may be covering the hair. If a photo has more than one person, choose the one you want to edit. A clear photo where the hair is visible gives the most natural result.
 
 PRIVATE BY DESIGN
 Hair detection runs on your device. Your photos are never uploaded, and there is no account to create. Lustra shows an on-screen preview of how a colour could look. It does not change your real hair, and real dye results vary with your starting colour and lighting.
 
 FREE, WITH ADS
-Lustra is free. A banner ad from Google AdMob on the Home screen pays for it, and it is the only ad in the app. Saving, sharing and exporting never wait for an ad. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Lustra is free. A banner ad from Google AdMob on the Home screen pays for it, and it is the only ad in the app. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 WHAT LUSTRA IS NOT
 Lustra is for hair colour. It does not offer haircut, hair styling or wig try-on.

@@ -55,7 +55,7 @@ struct EditorCanvas: View {
                         .scaleEffect(zoom)
                         .offset(offset)
                 }
-                overlays(rect: rect)
+                overlays(rect: rect, canvasWidth: geo.size.width)
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
             .background(LS.Palette.lens)
@@ -188,7 +188,7 @@ struct EditorCanvas: View {
 
     // MARK: Overlays that do not zoom
 
-    private func overlays(rect: CGRect) -> some View {
+    private func overlays(rect: CGRect, canvasWidth: CGFloat) -> some View {
         ZStack(alignment: .topLeading) {
             VStack(spacing: 8) {
                 if !model.visibleHints.isEmpty {
@@ -213,9 +213,11 @@ struct EditorCanvas: View {
             .frame(width: rect.width, height: rect.height)
             .offset(x: rect.minX, y: rect.minY)
 
+            // The chips may use the whole canvas width: a tall photo is narrower than the two chips together.
             controls
-                .frame(width: rect.width, height: EditorCanvas.chipStrip - 6, alignment: .center)
-                .offset(x: rect.minX, y: rect.maxY + 6)
+                .padding(.horizontal, 6)
+                .frame(width: max(rect.width, canvasWidth), height: EditorCanvas.chipStrip - 6, alignment: .center)
+                .offset(x: 0, y: rect.maxY + 6)
 
             if zoom > 1.02 && !model.splitMode {
                 Button {
@@ -269,7 +271,7 @@ struct EditorCanvas: View {
     private var holdChip: some View {
         HStack(spacing: 6) {
             Image(systemName: "eye").font(.system(size: 13, weight: .semibold))
-            Text("Hold to compare").font(LS.Font.label).lineLimit(1)
+            Text("Hold to compare").font(LS.Font.label).lineLimit(1).minimumScaleFactor(0.75)
         }
         .foregroundStyle(model.showOriginal ? LS.Palette.onAccent : LS.Palette.paper)
         .padding(.horizontal, 14)

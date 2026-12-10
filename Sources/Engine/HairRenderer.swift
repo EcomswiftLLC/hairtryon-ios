@@ -13,8 +13,12 @@ final class PhotoPlanes {
     let detail: [Float]
     /// Lab chroma, 0...~130.
     let chroma: [Float]
+    /// Strand direction streaks for highlights. Shared by every detail level of one photo, so previews and saved
+    /// pictures get the same streaks; built the first time a highlights look is rendered.
+    let strands: StrandFieldSource
 
-    init(image: RGBAImage) {
+    init(image: RGBAImage, strands: StrandFieldSource? = nil) {
+        self.strands = strands ?? StrandFieldSource(image: image)
         width = image.width
         height = image.height
         rgba = image.pixels
@@ -190,7 +194,8 @@ final class HairContext {
         guard stats.hasHair, !look.isNeutral else {
             return RGBAImage(width: width, height: height, pixels: out)
         }
-        let p = RenderParameters(look: look, stats: stats, width: width, height: height)
+        let field: StrandField? = look.style == .highlights ? planes.strands.value : nil
+        let p = RenderParameters(look: look, stats: stats, width: width, height: height, strands: field)
         let w = width
         let rows = rowRange.lowerBound...rowRange.upperBound
         let c0 = colRange.lowerBound, c1 = colRange.upperBound
@@ -246,8 +251,12 @@ struct RenderParameters {
     let matteLo: Float
     let matteHi: Float
     let bboxW: Float
+    /// Strand streaks (highlights only).
+    let strands: StrandField?
+    /// Streak value above which a strand is painted, from the highlight amount.
+    let streakThreshold: Float
 
-    init(look: HairLook, stats: HairStats, width: Int, height: Int) {
+    init(look: HairLook, stats: HairStats, width: Int, height: Int, strands: StrandField? = nil) {
         self.look = look
         self.stats = stats
         self.width = width
@@ -264,6 +273,8 @@ struct RenderParameters {
         matteLo = 0.02 + 0.12 * (1 - s)
         matteHi = 0.92 - 0.30 * s
         bboxW = max(0.05, stats.maxX - stats.minX)
+        self.strands = strands
+        streakThreshold = StrandField.threshold(forShare: 0.05 + 0.42 * Float(look.streakAmount))
     }
 }
 
@@ -352,12 +363,17 @@ enum HairPixel {
             let follow = 0.65 + 0.35 * smooth(-6, 6, detail)
             mix = min(0.92, s * ramp * follow)
         case .highlights:
-            let amount = Float(look.streakAmount)
-            let nxw = nx + 0.02 * (noise(ny * 3.4, 1.5, 15) - 0.5)
-            let s = streaks(nx: nxw, ny: ny, scaleX: 120, scaleY: 5.5, amount: amount * 0.75, seed: 31)
-            let ramp = smooth(0.02, 0.2, t)
-            let follow = 0.6 + 0.4 * smooth(-5, 5, detail)
-            mix = min(1, s * ramp * follow)
+            // Streaks follow the hair's own flow (see StrandField), with soft edges and varied width and strength.
+            if let field = p.strands {
+                let f = field.sample(nx: nx, ny: ny)
+                let thr = p.streakThreshold
+                let body = smooth(thr - 0.55, thr + 0.65, f.streak) * (0.62 + 0.38 * f.tone)
+                // Each streak fades in at its own depth below the roots, so there is no straight starting line.
+                let start = 0.015 + 0.09 * f.tone
+                let ramp = smooth(start, start + 0.10 + 0.08 * f.tone, t)
+                let follow = 0.6 + 0.4 * smooth(-5, 5, detail)
+                mix = min(1, body * ramp * follow)
+            }
         case .twoTone:
             let c = p.stats.minX + p.bboxW * Float(look.splitPosition)
             let edge = 0.012 + 0.01 * (1 - Float(look.edgeSoftness))

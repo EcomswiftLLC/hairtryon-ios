@@ -12,7 +12,7 @@ Bundle id com.ecomswift.lustra. Home-screen name "Lustra". Site slug https://eco
 Free iPhone + iPad app (iOS 16+, universal). Everything on device: photos never leave the phone (state it in the listing, privacy policy and Settings).
 - Pick a photo (Photos picker, camera, bundled samples). Hair is found by an on-device Core ML segmentation model (MediaPipe hair segmenter, Apache-2.0, converted on CI) plus Vision face detection, with a soft feathered matte refined by a guided filter.
 - Recolour keeps natural lighting, strands and highlights (Lab: new a/b, remapped L with a detail layer, lift step for dark to light).
-- Colours: natural shades, fashion colours, custom colour. Styles: solid, ombre, balayage, highlights, two-tone (split), root shadow. Sliders: intensity, shine, brightness. Gray cover. Gradient tool. Manual refine brush (add/remove hair area). Before/after slider. Undo/redo. Detection hints (blurry, hat/covered hair, multiple faces, no face, small face, low light). Multi-face choice. Palette grid compare (one export). Favourite looks (saved on device).
+- Colours: natural shades, fashion colours, custom colour. Styles: solid, ombre, balayage, highlights, two-tone (split). Sliders: intensity, shine, brightness, root shadow, root depth. Gray cover. Gradient tool. Manual refine brush (add/remove hair area). Before/after slider. Undo/redo. Detection hints (blurry, hat/covered hair, multiple faces, no face, small face, low light). Multi-face choice. Palette grid compare (one export). Favourite looks (saved on device).
 - Finishing tools (real image edits on the hair matte only): smooth/frizz soften, strand definition.
 
 ## Monetisation (owner order)

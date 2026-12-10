@@ -262,10 +262,15 @@ struct EdTileView: View {
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
                             .strokeBorder(selected ? LS.Palette.accent : LS.Palette.line, lineWidth: selected ? 2.5 : 1)
                     )
+                // Long names ("Golden blonde", "Sunset orange", a saved look) wrap to a second line instead of being cut.
                 Text(title)
                     .font(LS.Font.caption)
                     .foregroundStyle(selected ? LS.Palette.paper : LS.Palette.mist)
-                    .lineLimit(1)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .top)
             }
             .contentShape(Rectangle())
         }

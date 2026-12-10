@@ -322,7 +322,8 @@ private struct SampleTile: View {
                 .font(LS.Font.label)
                 .foregroundStyle(LS.Palette.paper)
                 .padding(10)
-                .lineLimit(1)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
         }
         .aspectRatio(0.8, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))

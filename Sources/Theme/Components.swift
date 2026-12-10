@@ -89,7 +89,7 @@ struct LSChip: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if let systemImage { Image(systemName: systemImage).font(.system(size: 13, weight: .semibold)) }
-                Text(title).font(LS.Font.label).lineLimit(1)
+                Text(title).font(LS.Font.label).lineLimit(1).minimumScaleFactor(0.8)
             }
             .foregroundStyle(selected ? LS.Palette.onAccent : LS.Palette.paper)
             .padding(.horizontal, 14)
