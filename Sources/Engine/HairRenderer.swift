@@ -194,7 +194,7 @@ final class HairContext {
         guard stats.hasHair, !look.isNeutral else {
             return RGBAImage(width: width, height: height, pixels: out)
         }
-        let field: StrandField? = look.style == .highlights ? planes.strands.value : nil
+        let field: StrandField? = (look.style == .highlights || look.style == .balayage) ? planes.strands.value : nil
         let p = RenderParameters(look: look, stats: stats, width: width, height: height, strands: field)
         let w = width
         let rows = rowRange.lowerBound...rowRange.upperBound
@@ -251,10 +251,12 @@ struct RenderParameters {
     let matteLo: Float
     let matteHi: Float
     let bboxW: Float
-    /// Strand streaks (highlights only).
+    /// Strand streaks (highlights and balayage only).
     let strands: StrandField?
     /// Streak value above which a strand is painted, from the highlight amount.
     let streakThreshold: Float
+    /// Swath value above which balayage paints, from the amount (lowered towards the ends).
+    let swathThreshold: Float
 
     init(look: HairLook, stats: HairStats, width: Int, height: Int, strands: StrandField? = nil) {
         self.look = look
@@ -275,6 +277,7 @@ struct RenderParameters {
         bboxW = max(0.05, stats.maxX - stats.minX)
         self.strands = strands
         streakThreshold = StrandField.threshold(forShare: 0.05 + 0.42 * Float(look.streakAmount))
+        swathThreshold = StrandField.threshold(forShare: 0.15 + 0.5 * Float(look.streakAmount))
     }
 }
 
@@ -304,17 +307,6 @@ enum HairPixel {
         if e1 <= e0 { return x < e0 ? 0 : 1 }
         let t = min(max((x - e0) / (e1 - e0), 0), 1)
         return t * t * (3 - 2 * t)
-    }
-
-    /// Streak mask in 0...1 for a given density. `scaleX` is the number of streaks across the photo, `scaleY` how many
-    /// streak lengths fit the photo height. Streaks run along the hair, i.e. mostly vertical.
-    @inline(__always) static func streaks(nx: Float, ny: Float, scaleX: Float, scaleY: Float, amount: Float, seed: UInt32) -> Float {
-        let n1 = noise(nx * scaleX, ny * scaleY, seed)
-        let n2 = noise(nx * scaleX * 2.3 + 17, ny * scaleY * 1.7 + 5, seed &+ 99)
-        let n = 0.68 * n1 + 0.32 * n2
-        // Noise values cluster around 0.5; move the threshold so that `amount` is roughly the covered share.
-        let thr = 0.64 - 0.30 * amount
-        return smooth(thr - 0.13, thr + 0.13, n)
     }
 
     /// Colours one pixel. Returns nil when the pixel is left alone.
@@ -354,14 +346,19 @@ enum HairPixel {
             let end = min(1.02, start + 0.06 + Float(look.gradientSoftness) * (1 - start))
             mix = smooth(start, end, t)
         case .balayage:
-            let amount = Float(look.streakAmount)
-            // Hand-painted swaths drift sideways as they go down, like hair does, instead of running ruler-straight.
-            let nxw = nx + 0.035 * (noise(ny * 2.6, 0.5, 5) - 0.5) + 0.012 * (noise(ny * 9, 3.5, 6) - 0.5)
-            let s = streaks(nx: nxw, ny: ny, scaleX: 34, scaleY: 2.4, amount: amount, seed: 7)
-            let ramp = smooth(Float(look.gradientStart) - 0.12, Float(look.gradientStart) + 0.30, t)
-            // Streaks follow the real strand highlights a little, so they read as part of the hair.
-            let follow = 0.65 + 0.35 * smooth(-6, 6, detail)
-            mix = min(0.92, s * ramp * follow)
+            // Wide hand-painted swaths that follow the hair's flow (see StrandField). More of the hair is painted
+            // towards the ends, and each swath starts at its own height around the chosen start.
+            if let field = p.strands {
+                let f = field.sample(nx: nx, ny: ny)
+                let gs = Float(look.gradientStart)
+                let thr = p.swathThreshold - 0.7 * smooth(gs, 1, t)
+                let s = smooth(thr - 0.8, thr + 0.9, f.swath)
+                let jitter = 0.10 * (f.tone - 0.5)
+                let ramp = smooth(gs - 0.15 + jitter, gs + 0.30 + jitter, t)
+                // Swaths follow the real strand highlights a little, so they read as part of the hair.
+                let follow = 0.65 + 0.35 * smooth(-6, 6, detail)
+                mix = min(0.92, s * ramp * follow)
+            }
         case .highlights:
             // Streaks follow the hair's own flow (see StrandField), with soft edges and varied width and strength.
             if let field = p.strands {

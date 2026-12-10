@@ -209,6 +209,7 @@ final class EngineRenderTests: XCTestCase {
         let along = (dx: sinf(angle), dy: cosf(angle))
         let across = (dx: cosf(angle), dy: -sinf(angle))
         var dAlong: Float = 0, dAcross: Float = 0, dDown: Float = 0
+        var wAlong: Float = 0, wAcross: Float = 0
         let step: Float = 6
         for gy in stride(from: 60, to: 340, by: 7) {
             for gx in stride(from: 60, to: 240, by: 7) {
@@ -218,10 +219,16 @@ final class EngineRenderTests: XCTestCase {
                 dAlong += abs(at(x + along.dx * step, y + along.dy * step) - c)
                 dAcross += abs(at(x + across.dx * step, y + across.dy * step) - c)
                 dDown += abs(at(x, y + step) - c)
+                // Balayage swaths are wider: compare over a longer step.
+                func sw(_ x: Float, _ y: Float) -> Float { field.sample(nx: x / Float(w), ny: y / Float(h)).swath }
+                let cw = sw(x, y)
+                wAlong += abs(sw(x + along.dx * 12, y + along.dy * 12) - cw)
+                wAcross += abs(sw(x + across.dx * 12, y + across.dy * 12) - cw)
             }
         }
         XCTAssertLessThan(dAlong * 2, dAcross, "streaks should change little along the strands")
         XCTAssertLessThan(dAlong * 1.3, dDown, "streaks should follow the strands, not run straight down")
+        XCTAssertLessThan(wAlong * 2, wAcross, "balayage swaths should change little along the strands")
     }
 
     /// Thumbnails, the live preview and the saved picture share one strand field, so the highlights land in the same places.
@@ -268,11 +275,13 @@ final class EngineRenderTests: XCTestCase {
         look.secondary = HairColor(hex: 0xE3CFA6)
         look.intensity = 1
         let solid = blockDiff(look)
-        look.style = .highlights
-        let highlights = blockDiff(look)
-        XCTAssertGreaterThan(highlights.1, 100)
-        // Resizing alone moves the blocks a little (solid colour); the highlights may add only a little on top.
-        XCTAssertLessThan(highlights.0, solid.0 + 2.5, "highlights moved between detail levels")
+        for style in [HairStyleKind.highlights, .balayage] {
+            look.style = style
+            let styled = blockDiff(look)
+            XCTAssertGreaterThan(styled.1, 100)
+            // Resizing alone moves the blocks a little (solid colour); the streaks may add only a little on top.
+            XCTAssertLessThan(styled.0, solid.0 + 2.5, "\(style) moved between detail levels")
+        }
     }
 
     /// More highlight amount lightens more of the hair, and the streaks fade in below the roots.
@@ -301,5 +310,32 @@ final class EngineRenderTests: XCTestCase {
         XCTAssertGreaterThan(lightShare(0.9, rows: mid), lightShare(0.2, rows: mid) + 0.05)
         XCTAssertGreaterThan(lightShare(0.6, rows: mid), 0.05)
         XCTAssertLessThan(lightShare(0.6, rows: top..<(top + 6)), lightShare(0.6, rows: mid))
+    }
+
+    /// Balayage is lighter towards the ends than near the roots, and a larger amount paints more of the hair.
+    func testBalayageIsLighterTowardsTheEnds() {
+        let (ctx, img, matte) = Synthetic.context()
+        var look = HairLook.default
+        look.style = .balayage
+        look.primary = HairColor(hex: 0x2E1C14)
+        look.secondary = HairColor(hex: 0xEDE4D3)
+        look.intensity = 1
+        look.gradientStart = 0.3
+        func lightShare(_ amount: Double, rows: Range<Int>) -> Float {
+            look.streakAmount = amount
+            let out = ctx.render(look)
+            var light = 0, n = 0
+            for y in rows {
+                for x in 0..<img.width where matte[x, y] > 0.95 {
+                    let i = (y * img.width + x) * 4
+                    if ColorMath.lab(r: out.pixels[i], g: out.pixels[i + 1], b: out.pixels[i + 2]).L > 45 { light += 1 }
+                    n += 1
+                }
+            }
+            return Float(light) / Float(max(1, n))
+        }
+        let roots = 15..<45, ends = 290..<340
+        XCTAssertGreaterThan(lightShare(0.5, rows: ends), lightShare(0.5, rows: roots) + 0.1)
+        XCTAssertGreaterThan(lightShare(0.9, rows: ends), lightShare(0.2, rows: ends) + 0.05)
     }
 }

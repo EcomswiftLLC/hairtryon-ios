@@ -2,7 +2,7 @@ import Foundation
 
 /// The direction the hair runs in, turned into a streak pattern that follows it.
 ///
-/// Highlights are painted along the strands, so the streaks must bend with waves and curls instead of running straight
+/// Highlights and balayage are painted along the strands, so the streaks must bend with waves and curls instead of running straight
 /// down the picture. This finds the strand direction at every point from the structure tensor of the photo's lightness
 /// (strands are where lightness changes least), then smears noise along that direction (line integral convolution).
 /// The result is a set of soft streaks of varied width and spacing that follow the hair.
@@ -17,6 +17,8 @@ final class StrandField {
     let height: Int
     /// Streak value per grid point, normalised to mean 0 and standard deviation 1. Higher is more likely a streak.
     let streak: [Float]
+    /// Wide painted swaths for balayage, normalised like `streak`: fewer and broader, following the same strands.
+    let swath: [Float]
     /// A slow value per grid point, 0...1, that is nearly constant along one streak: used to vary each streak's
     /// strength and where it starts below the roots.
     let tone: [Float]
@@ -97,14 +99,16 @@ final class StrandField {
         }
 
         // 3. Noise to smear: fine and medium cells for streaks of varied width, coarse cells for the per-streak tone.
-        let c1 = 0.85 * k, c2 = 1.8 * k, c3 = 9 * k
+        let c1 = 0.85 * k, c2 = 1.8 * k, c3 = 9 * k, c4 = 5 * k, c5 = 2.25 * k
         var fine = [Float](repeating: 0, count: n)
         var coarse = [Float](repeating: 0, count: n)
+        var broad = [Float](repeating: 0, count: n)
         for y in 0..<h {
             for x in 0..<w {
                 let fx = Float(x), fy = Float(y)
                 fine[y * w + x] = 0.7 * HairPixel.noise(fx / c1, fy / c1, 31) + 0.3 * HairPixel.noise(fx / c2 + 7, fy / c2 + 3, 32)
                 coarse[y * w + x] = HairPixel.noise(fx / c3, fy / c3, 33)
+                broad[y * w + x] = 0.75 * HairPixel.noise(fx / c4, fy / c4, 34) + 0.25 * HairPixel.noise(fx / c5 + 5, fy / c5 + 9, 35)
             }
         }
 
@@ -114,6 +118,10 @@ final class StrandField {
         for s in 0..<steps { weights[s] = 0.5 + 0.5 * cosf(Float.pi * Float(s) / Float(steps)) }
         var outF = [Float](repeating: 0, count: n)
         var outC = [Float](repeating: 0, count: n)
+        var outW = [Float](repeating: 0, count: n)
+        broad.withUnsafeBufferPointer { bp in
+        outW.withUnsafeMutableBufferPointer { owb in
+        let ow = owb.baseAddress!
         fine.withUnsafeBufferPointer { fp in
             coarse.withUnsafeBufferPointer { cp in
                 dirX.withUnsafeBufferPointer { dxp in
@@ -125,7 +133,7 @@ final class StrandField {
                                     let maxX = max(0, Float(w) - 1.001), maxY = max(0, Float(h) - 1.001)
                                     DispatchQueue.concurrentPerform(iterations: h) { y in
                                         for x in 0..<w {
-                                            var sf: Float = 0, sc: Float = 0, sw: Float = 0
+                                            var sf: Float = 0, sc: Float = 0, sb: Float = 0, sw: Float = 0
                                             for pass in 0..<2 {
                                                 let sign: Float = pass == 0 ? 1 : -1
                                                 var px = Float(x), py = Float(y)
@@ -145,9 +153,13 @@ final class StrandField {
                                                         let cBot: Float = cp[j10] + (cp[j11] - cp[j10]) * tx
                                                         let f: Float = fTop + (fBot - fTop) * ty
                                                         let c: Float = cTop + (cBot - cTop) * ty
+                                                        let bTop: Float = bp[j00] + (bp[j01] - bp[j00]) * tx
+                                                        let bBot: Float = bp[j10] + (bp[j11] - bp[j10]) * tx
+                                                        let bv: Float = bTop + (bBot - bTop) * ty
                                                         let wt = wp[s]
                                                         sf += wt * f
                                                         sc += wt * c
+                                                        sb += wt * bv
                                                         sw += wt
                                                     }
                                                     // Step along the strand, keeping the way we are going (the direction has no sign).
@@ -161,6 +173,7 @@ final class StrandField {
                                             }
                                             of[y * w + x] = sf / max(sw, 1e-6)
                                             oc[y * w + x] = sc / max(sw, 1e-6)
+                                            ow[y * w + x] = sb / max(sw, 1e-6)
                                         }
                                     }
                                 }
@@ -169,6 +182,8 @@ final class StrandField {
                     }
                 }
             }
+        }
+        }
         }
 
         // 5. Normalise: streaks to mean 0 / deviation 1, tone to 0...1 around the middle.
@@ -180,16 +195,19 @@ final class StrandField {
         }
         let (mf, sf) = meanStd(outF)
         let (mc, sc) = meanStd(outC)
+        let (mw, sdw) = meanStd(outW)
         for i in 0..<n {
             outF[i] = (outF[i] - mf) / max(sf, 1e-6)
+            outW[i] = (outW[i] - mw) / max(sdw, 1e-6)
             outC[i] = min(1, max(0, 0.5 + 0.28 * (outC[i] - mc) / max(sc, 1e-6)))
         }
         streak = outF
+        swath = outW
         tone = outC
     }
 
     /// Bilinear sample at a point given in photo fractions (0...1).
-    @inline(__always) func sample(nx: Float, ny: Float) -> (streak: Float, tone: Float) {
+    @inline(__always) func sample(nx: Float, ny: Float) -> (streak: Float, tone: Float, swath: Float) {
         let fx = min(max(nx * Float(width) - 0.5, 0), max(0, Float(width) - 1.001))
         let fy = min(max(ny * Float(height) - 0.5, 0), max(0, Float(height) - 1.001))
         let x0 = Int(fx), y0 = Int(fy)
@@ -200,7 +218,9 @@ final class StrandField {
         let sBot: Float = streak[c] + (streak[d] - streak[c]) * tx
         let tTop: Float = tone[a] + (tone[b] - tone[a]) * tx
         let tBot: Float = tone[c] + (tone[d] - tone[c]) * tx
-        return (sTop + (sBot - sTop) * ty, tTop + (tBot - tTop) * ty)
+        let wTop: Float = swath[a] + (swath[b] - swath[a]) * tx
+        let wBot: Float = swath[c] + (swath[d] - swath[c]) * tx
+        return (sTop + (sBot - sTop) * ty, tTop + (tBot - tTop) * ty, wTop + (wBot - wTop) * ty)
     }
 
     /// The streak value above which about `share` of the hair is covered (inverse of the normal distribution).
