@@ -220,7 +220,8 @@ struct EditorComparePanel: View {
     @ObservedObject var model: EditorModel
     @ObservedObject var store: LooksStore
 
-    private let columns: [GridItem] = [GridItem(.adaptive(minimum: 76, maximum: 150), spacing: 10)]
+    // Top alignment keeps the pictures of one row level when a long name wraps to a second line.
+    private let columns: [GridItem] = [GridItem(.adaptive(minimum: 76, maximum: 150), spacing: 10, alignment: .top)]
 
     var body: some View {
         EditorPanelScroll {
