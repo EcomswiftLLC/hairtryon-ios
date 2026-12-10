@@ -143,7 +143,7 @@ EMAIL_TEXT = f'<span class="email">{html.escape(SUPPORT_EMAIL)}</span>'
 
 FAQ = [
     ("Is Lustra really free?",
-     "<p>Yes. There is no subscription, no in-app purchase, no paid version and no watermark. A banner ad from Google AdMob on the Home screen pays for the app. It is the only ad, and saving, sharing and exporting never wait for an ad.</p>"),
+     "<p>Yes. There is no subscription, no in-app purchase, no paid version, and single photos are saved with no watermark. A banner ad from Google AdMob on the Home screen pays for the app. It is the only ad, and saving, sharing and exporting never wait for an ad.</p>"),
     ("Are my photos uploaded anywhere?",
      "<p>No. Finding the hair, changing the colour and saving the picture all happen on your device. We never receive your photos, and nothing is sent to an online editing service.</p>"),
     ("Do I need an account?",
@@ -159,7 +159,7 @@ FAQ = [
     ("Where do ads appear?",
      "<p>Only as a banner on the Home screen. Editing, comparing, saving, sharing and exporting never show an ad and never wait for one.</p>"),
     ("What can I export?",
-     "<p>The finished picture, a before and after view, or a comparison grid of several colours. You can save to Photos, save to Files, or share. There is no watermark.</p>"),
+     "<p>The finished picture, a before and after view, or a comparison grid of several colours. You can save to Photos, save to Files, or share. Single photos carry no watermark; the comparison grid shows the name Lustra in small type at the bottom.</p>"),
     ("Does it need photo library or camera access?",
      "<p>Not to edit. You pick a photo with the iOS photo picker, and Lustra sees only the ones you choose. To save a result, the app asks for add-only permission, which lets it add pictures and does not let it read your library. The camera is used only if you choose to take a photo.</p>"),
     ("What happens if I do not allow tracking?",
@@ -375,7 +375,7 @@ def build_index():
           <li>A choice of faces when more than one person is in the photo</li>
           <li>Undo and redo for every edit</li>
           <li>Saved looks: keep the colours you love on your device and open them again on another photo</li>
-          <li>Save to Photos, save to Files, or share. No watermark</li>
+          <li>Save to Photos, save to Files, or share. Single photos carry no watermark</li>
         </ul>
       </div>
     </div>
@@ -454,7 +454,7 @@ def build_support():
         ("Can Lustra change my hairstyle or haircut?",
          "<p>No. Lustra changes the colour of hair that is already in your photo. It does not add bangs, curls, a haircut or a wig.</p>"),
         ("I saw an ad that seems wrong",
-         "<p>Write to us at the address above. Tell us roughly when and where in the app you saw it and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
+         "<p>In the app, open Settings and tap Report an ad. It starts an email to us with the subject filled in; if your device has no mail app set up, it shows our address with a button to copy it. You can also write to the address above. Tell us roughly when you saw the ad and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
         ("I want to change my ad or tracking choice",
          "<p>Open Settings in the app and look for the Ad privacy choices row, which appears where the law requires it. You can also change tracking in iOS Settings under Privacy and Security, then Tracking, and reset your advertising identifier there.</p>"),
         ("I have an idea for a colour or a style",

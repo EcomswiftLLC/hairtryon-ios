@@ -37,7 +37,7 @@ SLIDES = [
     ("refine", ["Refine the edges", "with a brush."], "Add or remove color exactly where you want it."),
     ("before-after", ["Before and after,", "one drag."], "Slide across the photo to check every change."),
     ("looks", ["Keep the looks", "you love."], "Saved on your device. Open them on any photo."),
-    ("export", ["Save or share,", "no watermark."], "To Photos or Files, or straight to a friend."),
+    ("export", ["Save or share", "your new look."], "Single photos carry no watermark. To Photos, Files or a friend."),
 ]
 
 

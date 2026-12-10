@@ -72,3 +72,15 @@ final class ReviewPolicyTests: XCTestCase {
         }
     }
 }
+
+/// Settings > Report an ad (Guideline 2.5.18) opens an email to support with the app name in the subject.
+final class ReportAdTests: XCTestCase {
+    func testMailLinkGoesToSupportWithSubjectAndBody() {
+        let url = ReportAd.mailURL
+        XCTAssertEqual(url.scheme, "mailto")
+        let parts = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        XCTAssertEqual(parts?.path, "support@ecomswiftllc.com")
+        XCTAssertEqual(parts?.queryItems?.first { $0.name == "subject" }?.value, "Report an ad (Lustra)")
+        XCTAssertEqual(parts?.queryItems?.first { $0.name == "body" }?.value?.isEmpty, false)
+    }
+}

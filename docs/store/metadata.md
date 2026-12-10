@@ -100,7 +100,7 @@ Welcome to Lustra. Try natural and fashion hair colours on a photo, add ombre, b
 
 ## App Review notes
 
-The only copy is [listing/review-notes.txt](listing/review-notes.txt) (3053 of 4000 bytes). Paste that file.
+The only copy is [listing/review-notes.txt](listing/review-notes.txt) (3248 of 4000 bytes). Paste that file.
 
 Contact for review (App Store Connect form): the owner's name, phone and the support address. Sign-in required: No (do not tick it, no demo account).
 

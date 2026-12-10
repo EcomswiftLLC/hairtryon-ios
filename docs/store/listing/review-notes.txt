@@ -20,13 +20,14 @@ SHOWN ONLY FOR SOME PHOTOS
 - A "No hair found" card with Open Refine.
 
 SETTINGS (gear on Home)
-Privacy policy, Terms, Support, Email us, Rate Lustra (opens the App Store review page), Open-source licenses, Version. "Ad privacy choices" appears only where Google requires it.
+Privacy policy, Terms, Support, Email us, Report an ad, Rate Lustra (opens the App Store review page), Open-source licenses, Version. "Ad privacy choices" appears only where Google requires it.
 
 ADS
 Ads (Google AdMob) start after the welcome screen. Where required, Google's consent form is shown first; then, if ads are allowed, the iOS tracking prompt. The app works the same whichever you choose.
 - The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. The welcome screen, editor, export screen and Settings show no ad.
 - Saving, sharing and exporting are never gated: Save to Photos, Files, Share and Export grid run at once, every time, with no ad, wait or prompt before them.
 - The welcome screen and Settings say that the Home banner is the only ad.
+- To report an ad: Settings (gear on Home) > Help > "Report an ad" opens an email to support@ecomswiftllc.com; without a mail app it shows the address with a "Copy address" button.
 
 RATING PROMPT
 Apple's StoreKit prompt only, requested after a successful save or share once there have been 3, the app is 2 days installed or launched 3 times, once per version and at least 120 days apart. Apple decides whether it appears.

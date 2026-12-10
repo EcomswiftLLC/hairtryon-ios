@@ -31,6 +31,8 @@ final class LustraUITests: XCTestCase {
         gear.tap()
         XCTAssertTrue(app.buttons["settings.done"].waitForExistence(timeout: 10), "Settings opens")
         XCTAssertTrue(app.staticTexts["Privacy policy"].exists || app.buttons["Privacy policy"].exists || app.links["Privacy policy"].exists)
+        // Report an ad (Guideline 2.5.18) is a row in Settings.
+        XCTAssertTrue(app.buttons["settings.reportAd"].exists, "Settings has a Report an ad row")
         app.buttons["settings.done"].tap()
         XCTAssertTrue(app.buttons["home.choose"].waitForExistence(timeout: 10), "back on Home")
     }

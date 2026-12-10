@@ -21,7 +21,7 @@ We give you a personal, non-exclusive, non-transferable, revocable licence to in
 
 ## 3. Free to use, paid by ads
 
-Lustra is free. There is no subscription and no in-app purchase, and saved pictures carry no watermark. The app is supported by advertising from Google AdMob: a banner ad can appear on the Home screen. It is the only ad in the app, and saving, sharing and exporting never wait for an ad.
+Lustra is free. There is no subscription and no in-app purchase, and single photos are saved with no watermark (the colour comparison grid shows the name Lustra in small type at the bottom). The app is supported by advertising from Google AdMob: a banner ad can appear on the Home screen. It is the only ad in the app, and saving, sharing and exporting never wait for an ad.
 
 Ads are provided by a third party. We do not control which ads are shown, and we are not responsible for the products, services or websites that ads promote. If you see an ad that seems inappropriate, write to support@ecomswiftllc.com. How ad data is handled is explained in the Privacy Policy.
 
