@@ -24,7 +24,7 @@ enum PhotoHint: Equatable {
     var message: String {
         switch self {
         case .noFace:
-            return "No face found. Hair is still detected, but a photo that shows the face works best."
+            return "No face found and not much hair. A photo that shows the face, or more of the hair, works best."
         case .multipleFaces(let n):
             return "\(n) faces found. Tap a face to choose whose hair to color."
         case .blurry:
@@ -122,7 +122,8 @@ enum FaceAnalyzer {
     /// Builds the list of hints for a photo.
     static func hints(faces: [FaceInfo], selected: Int?, sharpness: Float, meanLuma: Float, hairCoverage: Float, longSide: Int) -> [PhotoHint] {
         var hints: [PhotoHint] = []
-        if faces.isEmpty { hints.append(.noFace) }
+        // A photo from behind has no face and works well, so say something only when there is little hair too.
+        if faces.isEmpty && hairCoverage < 0.03 { hints.append(.noFace) }
         let significant = faces.filter { f in (faces.first.map { f.area > $0.area * 0.3 } ?? false) }
         if significant.count > 1 { hints.append(.multipleFaces(significant.count)) }
         if sharpness < 18 { hints.append(.blurry) }

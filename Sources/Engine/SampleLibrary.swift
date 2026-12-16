@@ -13,17 +13,6 @@ struct SamplePhoto: Identifiable, Equatable {
 
 /// The sample photos that ship inside the app, for people who want to try Lustra before using their own photo.
 enum SampleLibrary {
-    private static let photoExtensions = ["jpg", "jpeg", "png", "heic"]
-
-    private static func urls(bundle: Bundle) -> [URL] {
-        var found = [URL]()
-        for ext in photoExtensions {
-            found += bundle.urls(forResourcesWithExtension: ext, subdirectory: "Samples") ?? []
-            found += bundle.urls(forResourcesWithExtension: ext, subdirectory: nil) ?? []
-        }
-        return found
-    }
-
     private static func catalogEntries(bundle: Bundle) -> [SamplePhoto] {
         let candidates = [bundle.url(forResource: "samples", withExtension: "json", subdirectory: "Samples"),
                           bundle.url(forResource: "samples", withExtension: "json")]
@@ -43,19 +32,23 @@ enum SampleLibrary {
         return []
     }
 
-    /// The samples that are really in the bundle, in the order of samples.json, then any extra files sorted by name.
+    /// The samples samples.json lists, in its order, limited to the ones whose file is really in the bundle. Nothing
+    /// else counts: the app icons sit in the bundle too and must never be offered as photos.
     static func photos(bundle: Bundle = .main) -> [SamplePhoto] {
-        let files = urls(bundle: bundle)
-        let present = Set(files.map { $0.deletingPathExtension().lastPathComponent })
-        let listed = catalogEntries(bundle: bundle).filter { present.contains($0.name) }
-        let listedNames = Set(listed.map { $0.name })
-        let extra = present.subtracting(listedNames).sorted().map { SamplePhoto(file: $0, title: $0.replacingOccurrences(of: "-", with: " ").capitalized, credit: "") }
-        return listed + extra
+        catalogEntries(bundle: bundle).filter { url(for: $0, bundle: bundle) != nil }
+    }
+
+    /// Works whether the build keeps the `Samples` folder or flattens it into the bundle root.
+    private static func url(for sample: SamplePhoto, bundle: Bundle) -> URL? {
+        let ext = (sample.file as NSString).pathExtension
+        return bundle.url(forResource: sample.name, withExtension: ext, subdirectory: "Samples")
+            ?? bundle.url(forResource: sample.name, withExtension: ext)
     }
 
     /// Decodes a bundled sample upright, at most `maxPixel` on the long side.
     static func image(named name: String, maxPixel: Int = 2400, bundle: Bundle = .main) -> UIImage? {
-        guard let url = urls(bundle: bundle).first(where: { $0.deletingPathExtension().lastPathComponent == name }),
+        guard let sample = catalogEntries(bundle: bundle).first(where: { $0.name == name }),
+              let url = url(for: sample, bundle: bundle),
               let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,

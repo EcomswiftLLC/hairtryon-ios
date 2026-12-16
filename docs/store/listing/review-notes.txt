@@ -16,7 +16,7 @@ Pinch to zoom; drag to move when zoomed (two fingers while Refine is open); doub
 
 SHOWN ONLY FOR SOME PHOTOS
 - Face boxes (tap one to choose whose hair) need two or more faces. The samples show hair from behind, so use a group photo.
-- Tips for blurry, dark or small photos, no face, or little visible hair.
+- Tips for blurry, dark or small photos, or little visible hair. A missing face is mentioned only when there is little hair too, so a photo from behind opens without a tip.
 - A "No hair found" card with Open Refine.
 
 SETTINGS (gear on Home)
