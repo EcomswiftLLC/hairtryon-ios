@@ -7,7 +7,7 @@
 **App:** Hair Color Changer: Lustra ("Lustra")
 **Company:** Ecom Swift LLC, 30 N Gould St #37906, Sheridan, WY 82801, United States
 **Contact:** support@ecomswiftllc.com
-**Last updated:** December 9, 2026
+**Last updated:** December 16, 2026
 
 This policy explains what Lustra does with information. The short version: your photos are processed on your device and are never uploaded, and the only outside party that receives any data is the advertising service that pays for the app.
 
@@ -28,6 +28,8 @@ All processing happens on your device: finding the hair in your photo (an on-dev
 Your saved looks (the colour and settings you chose) are kept in the app's own storage on your device so you can open them again. They are never sent anywhere.
 
 When you save or share a result, Lustra gives the picture to your photo library, the Files app or the iOS share sheet. Where it goes after that is your choice. We do not receive it.
+
+The app also keeps a few counts on your device (when it was installed, how often it was opened, how many saves and shares succeeded, and when Apple's rating prompt was last requested) to decide when to ask for a rating. They contain no personal information and are not sent anywhere.
 
 ## 3. Information we receive
 

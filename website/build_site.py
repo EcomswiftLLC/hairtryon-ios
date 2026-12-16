@@ -3,6 +3,7 @@
   python website/build_site.py
   (optional) LUSTRA_SUPPORT_EMAIL=<public support address>   overrides the address read from docs/legal
   (optional) LUSTRA_SITE_OUT=<folder>                        write the pages somewhere else (review builds)
+  (on release day) LUSTRA_RELEASED=1                         link to the App Store listing instead of "not yet"
 
 The support address is read from the "Contact:" line of docs/legal/privacy-policy.md unless the environment
 variable is set. It is shown on the pages as selectable text (no mailto link).
@@ -30,8 +31,12 @@ OUT = Path(os.environ.get("LUSTRA_SITE_OUT") or SRC_SITE)
 LEGAL = ROOT / "docs" / "legal"
 
 BASE = "https://ecomswiftllc.github.io/lustra/"
-UPDATED = "2026-11-25"
+UPDATED = "2026-12-16"
 SITE_NAME = "Hair Color Changer: Lustra"
+APP_STORE_URL = "https://apps.apple.com/app/id6839164457"
+RELEASED = os.environ.get("LUSTRA_RELEASED", "").strip() == "1"
+STORE_LINK = f'<a href="{APP_STORE_URL}" rel="noopener">App Store</a>'
+NOT_YET = "" if RELEASED else " Not on the App Store yet."
 
 
 def read_support_email():
@@ -113,7 +118,7 @@ def footer(root):
   <div class="wrap">
     <div>
       <h2>Hair Color Changer: Lustra</h2>
-      <p>A free hair colour try-on for iPhone and iPad. Your photos are processed on your device. Not on the App Store yet.</p>
+      <p>A free hair colour try-on for iPhone and iPad. Your photos are processed on your device.{NOT_YET}</p>
     </div>
     <nav aria-label="Footer">
       <h2>Pages</h2>
@@ -166,11 +171,20 @@ FAQ = [
      "<p>The app works the same. The ads you see will be less personalised. You can change the choice any time in iOS Settings under Privacy and Security, then Tracking. Lustra itself runs no analytics. If you allow tracking, only Google's ad software may use your advertising identifier for ads.</p>"),
     ("Which devices does it run on?",
      "<p>iPhone and iPad with iOS 16 or iPadOS 16 or later.</p>"),
+    ("Where can I download it?", f"<p>Lustra is on the {STORE_LINK} for iPhone and iPad.</p>") if RELEASED else
     ("When can I download it?",
      "<p>Lustra is not on the App Store yet, so there is no download link. This page will link to the App Store listing once the app is available.</p>"),
     ("Who makes Lustra?",
      "<p>Ecom Swift LLC, a company registered in Wyoming, United States. You can reach us on the <a href=\"support/\">support page</a>.</p>"),
 ]
+
+
+HERO_STATUS = (
+    f"""<p class="status"><a href="{APP_STORE_URL}" rel="noopener">Download on the App Store</a></p>
+        <p class="small hero-note">For iPhone and iPad with iOS or iPadOS 16 or later. Questions are welcome on the <a href="support/">support page</a>.</p>"""
+    if RELEASED else
+    """<p class="status">Not on the App Store yet</p>
+        <p class="small hero-note">There is no download link yet. Questions are welcome on the <a href="support/">support page</a>.</p>""")
 
 
 def jsonld_app():
@@ -180,6 +194,7 @@ def jsonld_app():
         "name": SITE_NAME,
         "alternateName": "Lustra",
         "url": BASE,
+        **({"downloadUrl": APP_STORE_URL} if RELEASED else {}),
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "iOS 16.0 or later",
         "description": "A free hair colour try-on for iPhone and iPad. Try natural and fashion colours, ombre, balayage, highlights, two-tone and a darker root on your own photo, compare colours in a grid and save your favourite looks. Hair is detected on the device. Supported by ads.",
@@ -329,8 +344,7 @@ def build_index():
       <div>
         <h1 id="h1">Try a new hair colour before you commit.</h1>
         <p class="lede">Lustra finds the hair in your photo, then lets you test natural shades, bold colours, ombre, balayage and highlights. It is free, there is no account, and your photos never leave your device.</p>
-        <p class="status">Not on the App Store yet</p>
-        <p class="small hero-note">There is no download link yet. Questions are welcome on the <a href="support/">support page</a>.</p>
+        {HERO_STATUS}
       </div>
       <figure class="compare">
         <div class="frame">
@@ -437,6 +451,9 @@ def build_index():
 
 
 # ----------------------------------------------------------------------------- support
+PRELAUNCH_NOTE = "" if RELEASED else "        <p>Lustra is not on the App Store yet, so support right now covers questions about the app before it is available.</p>\n"
+
+
 def build_support():
     title = "Support | Hair Color Changer: Lustra"
     desc = "Get help with Lustra: contact details, and answers about trying a hair colour, photos the app cannot read well, exporting, ads and your saved looks."
@@ -476,8 +493,7 @@ def build_support():
           <li>what you were doing and what happened</li>
           <li>a screenshot, if it helps</li>
         </ul>
-        <p>Lustra is not on the App Store yet, so support right now covers questions about the app before it is available.</p>
-        <h2>Common questions</h2>
+{PRELAUNCH_NOTE}        <h2>Common questions</h2>
         <div class="faq">
 {faq_html}
         </div>
