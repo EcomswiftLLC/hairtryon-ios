@@ -12,8 +12,7 @@ enum StoreScreens {
         "compare-grid", "refine", "before-after", "looks", "export",
     ]
 
-    /// TODO(main session): set this to `{ AnyView(HomeView(debugFilled: true)) }` once HomeView has a filled debug state,
-    /// for example in LustraApp.init under `#if DEBUG`. Until then the capture shows a note instead of breaking the build.
+    /// The filled home screen for the "home-filled" capture, set by LustraApp in DEBUG builds.
     @MainActor static var homeFilledProvider: (() -> AnyView)? = nil
 
     @MainActor @ViewBuilder
