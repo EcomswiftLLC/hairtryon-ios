@@ -20,7 +20,7 @@ SHOWN ONLY FOR SOME PHOTOS
 - A "No hair found" card with Open Refine.
 
 SETTINGS (gear on Home)
-Privacy policy, Terms, Support, Email us, Report an ad, Rate Lustra (opens the App Store review page), Open-source licenses, Version. "Ad privacy choices" appears only where Google requires it.
+Privacy policy, Terms, Support, Email us, Report an ad, Open-source licenses, Version. "Ad privacy choices" appears only where Google requires it.
 
 ADS
 Ads (Google AdMob) start after the welcome screen. Where required, Google's consent form is shown first; then, if ads are allowed, the iOS tracking prompt. The app works the same whichever you choose.

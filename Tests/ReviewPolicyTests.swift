@@ -62,15 +62,6 @@ final class ReviewPolicyTests: XCTestCase {
         XCTAssertEqual(s.successfulExports, 1)
         XCTAssertEqual(s.lastRequestVersion, "1.0")
     }
-
-    func testRateRowLinkUsesTheWriteReviewAction() {
-        // Until the app has an App Store id the row is hidden; the URL builder is checked with a known id in the app code path.
-        if let url = AppLinks.writeReviewURL {
-            XCTAssertTrue(url.absoluteString.hasSuffix("?action=write-review"))
-        } else {
-            XCTAssertNil(AppLinks.appStoreID)
-        }
-    }
 }
 
 /// Settings > Report an ad opens an email to support with the app name in the subject.

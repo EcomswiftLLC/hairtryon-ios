@@ -46,11 +46,6 @@ struct SettingsView: View {
                         LSHairline()
                         row("Report an ad", symbol: "exclamationmark.bubble") { reportAd() }
                             .accessibilityIdentifier("settings.reportAd")
-                        if let review = AppLinks.writeReviewURL {
-                            LSHairline()
-                            row("Rate Lustra", symbol: "star") { openURL(review) }
-                                .accessibilityIdentifier("settings.rate")
-                        }
                     }
 
                     section("About") {

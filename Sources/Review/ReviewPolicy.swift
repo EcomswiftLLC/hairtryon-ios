@@ -91,16 +91,8 @@ final class ReviewTracker {
     }
 }
 
-/// App Store links. The numeric id is known only after the ASC record exists (see AppLinks.appStoreID).
+/// Web and mail links used by Settings.
 enum AppLinks {
-    /// Filled in once the app has an App Store id (ASC app id). While nil, the "Rate Lustra" row is hidden.
-    static let appStoreID: String? = "6839164457"
-
-    static var writeReviewURL: URL? {
-        guard let id = appStoreID, !id.isEmpty else { return nil }
-        return URL(string: "https://apps.apple.com/app/id\(id)?action=write-review")
-    }
-
     static let privacyURL = URL(string: "https://ecomswiftllc.github.io/lustra/privacy/")!
     static let termsURL = URL(string: "https://ecomswiftllc.github.io/lustra/terms/")!
     static let supportURL = URL(string: "https://ecomswiftllc.github.io/lustra/support/")!
