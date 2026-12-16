@@ -26,7 +26,7 @@ MIST = (175, 168, 179)
 GLOW = (237, 183, 162)        # rose gold
 PLUM = (118, 74, 112)          # soft counterweight low on the right
 
-# (capture name, headline lines, supporting line). Copy is limited to what the app does (docs/PRODUCT-SPEC.md).
+# (capture name, headline lines, supporting line). Copy is limited to what the app does (docs/store/listing/description.txt).
 SLIDES = [
     ("home-filled", ["Try a new hair", "color first."], "A hair color try-on. No account."),
     ("editor-colour", ["Natural shades", "to bold color."], "Pick a shade, or mix your own."),

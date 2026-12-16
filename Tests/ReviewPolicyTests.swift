@@ -73,7 +73,7 @@ final class ReviewPolicyTests: XCTestCase {
     }
 }
 
-/// Settings > Report an ad (Guideline 2.5.18) opens an email to support with the app name in the subject.
+/// Settings > Report an ad opens an email to support with the app name in the subject.
 final class ReportAdTests: XCTestCase {
     func testMailLinkGoesToSupportWithSubjectAndBody() {
         let url = ReportAd.mailURL

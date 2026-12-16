@@ -39,16 +39,9 @@ enum AdsConfiguration {
     private static let debugTestDeviceIdentifiers: [String] = [
         // "00000000000000000000000000000000",
     ]
-    #endif
 
-    /// Always empty in Release builds.
-    static var testDeviceIdentifiers: [String] {
-        #if DEBUG
-        return debugTestDeviceIdentifiers
-        #else
-        return []
-        #endif
-    }
+    static var testDeviceIdentifiers: [String] { debugTestDeviceIdentifiers }
+    #endif
 }
 
 /// Finds the view controller that banners, consent forms and share sheets should be presented from.

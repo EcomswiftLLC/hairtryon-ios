@@ -1,4 +1,4 @@
-"""Sets manual release and submits version 1.0 for App Review. Owner approved 2026-11-25 ("submit now").
+"""Sets manual release and submits version 1.0 for App Review.
 
 Guards: build must be VALID and attached, both screenshot sets COMPLETE, no review submission already open.
 """
